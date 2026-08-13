@@ -7,6 +7,7 @@
   --color-bg-neutral-alt: #F3F5F7;
   --color-border: #E7EAEE;
   --color-white: #FFFFFF;
+  --color-text-muted: color-mix(in srgb, var(--color-navy) 70%, white);
   --font-heading: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --max-width: 1120px;
@@ -154,7 +155,7 @@ p { max-width: 62ch; }
   color: var(--color-blue-gray);
   margin-bottom: 12px;
 }
-.section__intro { margin-top: 16px; max-width: 62ch; color: #445; }
+.section__intro { margin-top: 16px; max-width: 62ch; color: var(--color-text-muted); }
 
 /* ===== Cards grid ===== */
 .card-grid {
@@ -172,7 +173,7 @@ p { max-width: 62ch; }
 }
 
 .card h3 { margin-bottom: 8px; }
-.card p { color: #556; font-size: 0.9375rem; max-width: none; }
+.card p { color: var(--color-text-muted); font-size: 0.9375rem; max-width: none; }
 .card .card__eyebrow { font-family: var(--font-heading); font-size: 0.8125rem; font-style: italic; color: var(--color-blue-gray); margin-bottom: 4px; }
 
 .card--numbered { display: flex; gap: 20px; align-items: flex-start; }
@@ -192,7 +193,7 @@ p { max-width: 62ch; }
 }
 
 .card--numbered ul { margin-top: 12px; }
-.card--numbered li { font-size: 0.9375rem; color: #556; padding-left: 16px; position: relative; margin-top: 6px; }
+.card--numbered li { font-size: 0.9375rem; color: var(--color-text-muted); padding-left: 16px; position: relative; margin-top: 6px; }
 .card--numbered li::before { content: '•'; position: absolute; left: 0; color: var(--color-blue-gray); }
 
 /* ===== Banner ===== */
