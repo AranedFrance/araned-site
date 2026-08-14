@@ -19,10 +19,10 @@ jobs:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          # OVH shared hosting usually serves the site from a "www/" folder
-          # at the FTP root. Adjust to "./" if your FTP account already
-          # lands directly in the web root.
-          server-dir: www/
+          # Confirmed via OVH panel: araned.fr's docroot is "." (the FTP
+          # account's root itself). The "www/" folder is a separate docroot
+          # used by the technical hostname (cluster100.hosting.ovh.net).
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
