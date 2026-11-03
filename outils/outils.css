@@ -161,7 +161,7 @@ fieldset.champ { border: 0; padding: 0; margin: 0; }
   @page { margin: 14mm; }
   .site-header, .site-footer, .outil-form, .ecran-seul, .menu-toggle, .aide-ligne button, .outil-meta, .outil-hero .section__eyebrow { display: none !important; }
   .logo-dossier { width: auto; height: 32px; margin-bottom: 16px; }
-  .impression-seule { display: block; }
+  .impression-seule { display: block !important; }
   .outil-layout { display: block; padding: 0; }
   .outil-resultats { display: block; }
   .outil-resultats > * { margin-bottom: 14px; }

@@ -7,8 +7,8 @@
 <meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../outils.css">
-<link rel="modulepreload" href="app.js">
+<link rel="stylesheet" href="../outils.css?v=2">
+<link rel="modulepreload" href="app.js?v=2">
 </head>
 <body>
 <header class="site-header">
@@ -35,7 +35,7 @@
 <main>
   <section class="outil-hero">
     <div class="container">
-      <img class="impression-seule logo-dossier" src="../../assets/logo-horizontal.svg" alt="ARANED" height="32">
+      <img hidden class="impression-seule logo-dossier" src="../../assets/logo-horizontal.svg" alt="ARANED" height="32">
       <p class="section__eyebrow"><a href="../index.html">Outils pour dirigeants</a></p>
       <h1>Voiture électrique : l’acheter soi-même ou la faire acheter par sa société ?</h1>
       <p>Deux montages comparés sur toute la durée de détention : vous achetez la voiture et votre société vous rembourse vos trajets professionnels, ou la société l’achète et vous la confie, y compris pour vos trajets privés.</p>
@@ -254,7 +254,7 @@
       <div class="avertissement" role="note">
         <p><strong>Estimation pédagogique.</strong> Ce résultat découle uniquement des hypothèses que vous saisissez. Ce n’est pas un conseil fiscal, juridique ou social personnalisé : faites-le valider par votre expert-comptable avant toute décision.</p>
       </div>
-      <section class="impression-seule" id="dossier">
+      <section hidden class="impression-seule" id="dossier">
         <p>Dossier établi le <span id="dossier-date"></span> · paramètres fiscaux vérifiés le <span id="dossier-verif"></span>.</p>
         <h2 class="dossier-titre">Vos données</h2>
         <div id="dossier-donnees"></div>
@@ -367,6 +367,6 @@
 </footer>
 <div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
 <script src="../../script.js"></script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
