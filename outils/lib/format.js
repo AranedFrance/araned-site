@@ -21,14 +21,6 @@ export const formatPourcent = (n) => pct.format(n);
 /** @param {string} iso  date AAAA-MM-JJ */
 export const formatDate = (iso) => date.format(new Date(iso + 'T00:00:00Z'));
 
-/**
- * Nombre pour un export CSV français : virgule décimale, deux décimales, sans séparateur de milliers.
- * @param {number} n
- */
-export function formatNombreCSV(n) {
-  return (Math.round(n * 100) / 100).toFixed(2).replace('.', ',');
-}
-
 /** Évite l'affichage « -0 € ». @param {number} n */
 function nettoyerZero(n) {
   return Math.abs(n) < 0.005 ? 0 : n;

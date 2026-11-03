@@ -4,12 +4,11 @@
  * Tous les calculs sont faits par le moteur (engine/) ; rien n'est envoyé à un serveur.
  */
 import { chargerParametres, fichierPourAnnee, derniereVerification, valeursPourAnnee, aujourdhuiISO } from '../lib/params.js';
-import { formatEuro, formatNombre, formatPourcent, formatDate, formatNombreCSV } from '../lib/format.js';
+import { formatEuro, formatNombre, formatPourcent, formatDate } from '../lib/format.js';
 import { simulate, synthese, totauxParPoste, valider, poidsVue, DEFAUTS, POSTES } from './engine/simulate.js';
 import { STATUTS, VUES, SCENARIOS, POSTES_LIBELLES, PAYEURS, LIGNES_A, LIGNES_B } from './libelles.js';
 
 const CONFIG = '../config/';
-const CLE_STOCKAGE = 'araned.outils.voiture-electrique.scenarios';
 const COMPAT = new URLSearchParams(location.search).get('compat') === '1';
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -429,126 +428,57 @@ function afficherMultiStatuts() {
   $('tableau-statuts').innerHTML = html + '</tbody></table>';
 }
 
-/* ---------- Scénarios enregistrés ---------- */
+/* ---------- Dossier PDF ---------- */
 
-/** @returns {Record<string, any>} */
-function lireScenarios() {
-  try {
-    const brut = localStorage.getItem(CLE_STOCKAGE);
-    const obj = brut ? JSON.parse(brut) : {};
-    return obj && typeof obj === 'object' ? obj : {};
-  } catch {
-    return {};
-  }
+/** Texte d'un libellé, sans les éléments d'interface qu'il contient. */
+function texteLibelle(/** @type {Element | null | undefined} */ el) {
+  if (!el) return '';
+  const copie = /** @type {Element} */ (el.cloneNode(true));
+  for (const x of copie.querySelectorAll('.a-ajuster, input')) x.remove();
+  return (copie.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
-/** @param {Record<string, any>} scenarios */
-function ecrireScenarios(scenarios) {
-  try {
-    localStorage.setItem(CLE_STOCKAGE, JSON.stringify(scenarios));
-    return true;
-  } catch {
-    message('Impossible d’enregistrer : le stockage de ce navigateur n’est pas disponible.');
-    return false;
-  }
-}
-
-function majListeScenarios() {
-  const noms = Object.keys(lireScenarios()).sort((a, b) => a.localeCompare(b, 'fr'));
-  const liste = /** @type {HTMLSelectElement} */ ($('liste-scenarios'));
-  liste.innerHTML = noms.length ? noms.map((n) => `<option>${echapper(n)}</option>`).join('') : '<option value="">Aucun scénario enregistré</option>';
-}
-
-function message(/** @type {string} */ texte) { $('message-scenarios').textContent = texte; }
-
-function brancherScenarios() {
-  $('enregistrer').addEventListener('click', () => {
-    const nom = /** @type {HTMLInputElement} */ ($('nom-scenario')).value.trim();
-    if (!nom) { message('Donnez un nom au scénario.'); return; }
-    const e = lireEntrees();
-    const { compat, ...aGarder } = e;
-    const sc = lireScenarios();
-    sc[nom] = aGarder;
-    if (ecrireScenarios(sc)) { majListeScenarios(); /** @type {HTMLSelectElement} */ ($('liste-scenarios')).value = nom; message(`Scénario « ${nom} » enregistré.`); }
-  });
-  $('charger').addEventListener('click', () => {
-    const nom = /** @type {HTMLSelectElement} */ ($('liste-scenarios')).value;
-    const sc = lireScenarios()[nom];
-    if (!sc) return;
-    ecrireEntrees({ ...DEFAUTS, ...sc });
-    /** @type {HTMLInputElement} */ ($('nom-scenario')).value = nom;
-    recalculer();
-    initialiserSensibilite(true);
-    message(`Scénario « ${nom} » ouvert.`);
-  });
-  $('supprimer').addEventListener('click', () => {
-    const nom = /** @type {HTMLSelectElement} */ ($('liste-scenarios')).value;
-    const sc = lireScenarios();
-    if (!(nom in sc)) return;
-    delete sc[nom];
-    if (ecrireScenarios(sc)) { majListeScenarios(); message(`Scénario « ${nom} » supprimé.`); }
-  });
-  $('tout-effacer').addEventListener('click', () => {
-    if (!window.confirm('Effacer tous les scénarios enregistrés dans ce navigateur ?')) return;
-    try { localStorage.removeItem(CLE_STOCKAGE); } catch { /* stockage indisponible : rien à effacer */ }
-    majListeScenarios();
-    message('Tous les scénarios ont été effacés.');
-  });
-}
-
-/* ---------- Exports ---------- */
-
-/** @param {any} v */
-function celluleCSV(v) {
-  const s = typeof v === 'number' ? formatNombreCSV(v) : String(v ?? '');
-  return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
-
-function exporterCSV() {
-  if (!resultat || !entreesCourantes) return;
-  const r = resultat;
-  const vue = vueCourante();
-  const s = synthese(r, vue);
-  const N = r.entrees.duree;
-  const annees = Array.from({ length: N }, (_, i) => r.entrees.anneeDebut + i);
-  /** @type {any[][]} */
-  const lignes = [
-    ['Comparaison voiture électrique : achat personnel ou par la société'],
-    ['Export du', formatDate(aujourdhuiISO())],
-    ['Estimation pédagogique fondée sur les hypothèses saisies ; ne constitue pas un conseil fiscal, juridique ou social.'],
-    [],
-    ['Synthèse', VUES[vue]],
-    ['Scénario A', s.coutA],
-    ['Scénario B', s.coutB],
-    ['Écart A − B', s.ecart],
-    [],
-    ['Scénario', 'Poste', 'Payé par', 'Achat', ...annees.map(String), 'Total'],
-  ];
-  for (const [k, desc] of /** @type {const} */ ([['A', LIGNES_A], ['B', LIGNES_B]])) {
-    /** @type {Map<string, any[]>} */
-    const groupes = new Map();
-    for (const l of r[k].lignes) {
-      const id = l.cle + '|' + l.payeur;
-      if (!groupes.has(id)) groupes.set(id, [k, desc[l.cle].libelle, PAYEURS[l.payeur], ...Array(N + 1).fill(0)]);
-      groupes.get(id)[3 + l.n] += l.montantActualise ?? l.montant;
+/** Données saisies, bloc par bloc, telles qu'elles apparaissent dans le formulaire. */
+function donneesSaisies() {
+  return Array.from(form.querySelectorAll('details')).map((details) => {
+    /** @type {[string, string][]} */
+    const lignes = [];
+    const radiosVus = new Set();
+    for (const el of /** @type {NodeListOf<HTMLInputElement|HTMLSelectElement>} */ (details.querySelectorAll('input[name], select[name]'))) {
+      if (el.closest('.cache')) continue;
+      if (el instanceof HTMLInputElement && el.type === 'radio') {
+        if (radiosVus.has(el.name)) continue;
+        radiosVus.add(el.name);
+        const coche = details.querySelector(`input[name="${el.name}"]:checked`);
+        lignes.push([texteLibelle(el.closest('fieldset')?.querySelector('legend')), texteLibelle(coche?.closest('label'))]);
+      } else if (el instanceof HTMLInputElement && el.type === 'checkbox') {
+        lignes.push([texteLibelle(el.closest('label')), el.checked ? 'Oui' : 'Non']);
+      } else if (el instanceof HTMLSelectElement) {
+        lignes.push([texteLibelle(form.querySelector(`label[for="${el.id}"]`)), el.selectedOptions[0]?.textContent || '']);
+      } else {
+        const n = parseFloat(el.value.replace(',', '.'));
+        lignes.push([texteLibelle(form.querySelector(`label[for="${el.id}"]`)), Number.isNaN(n) ? el.value : n.toLocaleString('fr-FR', { useGrouping: !('sansSeparateur' in el.dataset) })]);
+      }
     }
-    for (const g of groupes.values()) lignes.push([...g, g.slice(3).reduce((a, b) => a + b, 0)]);
+    return { titre: texteLibelle(details.querySelector('summary')), lignes };
+  });
+}
+
+/** Remplit la partie du dossier réservée à l'impression : données saisies et synthèse pour chaque point de vue. */
+function preparerDossier() {
+  if (!resultat) return;
+  const r = resultat;
+  $('dossier-date').textContent = formatDate(aujourdhuiISO());
+  $('dossier-verif').textContent = $('date-verification').textContent || '';
+  $('dossier-donnees').innerHTML = donneesSaisies().map((b) =>
+    `<table class="tableau tableau--dossier"><caption>${echapper(b.titre)}</caption><tbody>${b.lignes.map(([l, v]) => `<tr><th scope="row">${echapper(l)}</th><td>${echapper(v)}</td></tr>`).join('')}</tbody></table>`).join('');
+  const vues = /** @type {import('./engine/simulate.js').Vue[]} */ (Object.keys(VUES)).filter((v) => v !== 'associe' || r.entrees.associe);
+  let html = `<table class="tableau"><caption>Coût sur ${r.entrees.duree} ans selon le point de vue</caption><thead><tr><th scope="col">Point de vue</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
+  for (const vue of vues) {
+    const s = synthese(r, vue);
+    html += `<tr><th scope="row">${VUES[vue]}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux}</td></tr>`;
   }
-  lignes.push([], ['Données saisies']);
-  for (const [cle, val] of Object.entries(entreesCourantes)) {
-    if (cle === 'surcharges' || cle === 'compat') continue;
-    lignes.push([cle, typeof val === 'boolean' ? (val ? 'oui' : 'non') : val]);
-  }
-  for (const [cle, val] of Object.entries(entreesCourantes.surcharges)) lignes.push(['paramètre modifié : ' + cle, val]);
-  const csv = '﻿' + lignes.map((l) => l.map(celluleCSV).join(';')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `voiture-electrique-${aujourdhuiISO()}.csv`;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  $('dossier-synthese').innerHTML = html + `</tbody></table><p class="aide">Scénario A : ${SCENARIOS.A.toLowerCase()}. Scénario B : ${SCENARIOS.B.toLowerCase()}. Le graphique et le détail par année qui suivent sont présentés en coût total (personne + société).</p>`;
 }
 
 /* ---------- Utilitaires ---------- */
@@ -571,8 +501,6 @@ async function demarrer() {
   $('date-verification').textContent = formatDate(derniereVerification(fichierPourAnnee(P, DEFAUTS.anneeDebut)));
   ecrireEntrees(DEFAUTS);
   afficherLegende();
-  majListeScenarios();
-  brancherScenarios();
   form.addEventListener('input', recalculer);
   form.addEventListener('change', recalculer);
   form.addEventListener('submit', (ev) => ev.preventDefault());
@@ -588,15 +516,29 @@ async function demarrer() {
   });
   $('sens-reset').addEventListener('click', () => initialiserSensibilite(true));
   $('multi').addEventListener('toggle', () => { if (/** @type {HTMLDetailsElement} */ ($('multi')).open) afficherMultiStatuts(); });
-  $('export-csv').addEventListener('click', exporterCSV);
   $('imprimer').addEventListener('click', () => window.print());
+  // Le dossier PDF a un format fixe : vue « personne + société », tous les détails ouverts.
   /** @type {HTMLDetailsElement[]} */
   let fermes = [];
+  /** @type {HTMLInputElement | null} */
+  let vueAvant = null;
   window.addEventListener('beforeprint', () => {
+    vueAvant = document.querySelector('input[name="vue"]:checked');
+    /** @type {HTMLInputElement} */ (document.querySelector('input[name="vue"][value="consolide"]')).checked = true;
     fermes = /** @type {HTMLDetailsElement[]} */ (Array.from(document.querySelectorAll('.outil-resultats details:not([open])')));
     for (const d of fermes) d.open = true;
+    preparerDossier();
+    afficherGraphique();
+    afficherTableaux();
+    afficherMultiStatuts();
   });
-  window.addEventListener('afterprint', () => { for (const d of fermes) d.open = false; });
+  window.addEventListener('afterprint', () => {
+    for (const d of fermes) d.open = false;
+    if (vueAvant) vueAvant.checked = true;
+    afficherSynthese();
+    afficherGraphique();
+    afficherTableaux();
+  });
   recalculer();
   initialiserSensibilite(true);
 }

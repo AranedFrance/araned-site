@@ -35,6 +35,7 @@
 <main>
   <section class="outil-hero">
     <div class="container">
+      <img class="impression-seule logo-dossier" src="../../assets/logo-horizontal.svg" alt="ARANED" height="32">
       <p class="section__eyebrow"><a href="../index.html">Outils pour dirigeants</a></p>
       <h1>Voiture électrique : l’acheter soi-même ou la faire acheter par sa société ?</h1>
       <p>Deux montages comparés sur toute la durée de détention : vous achetez la voiture et votre société vous rembourse vos trajets professionnels, ou la société l’achète et vous la confie, y compris pour vos trajets privés.</p>
@@ -63,7 +64,7 @@
           <label class="choix cache" id="bloc-confirmation"><input type="checkbox" name="confirmationBeneficeNegatif"> <span>Je confirme que la société est en perte</span></label>
           <div class="champ">
             <label for="anneeDebut">Année de mise en service</label>
-            <input type="number" id="anneeDebut" name="anneeDebut" data-type="nombre" min="2026" max="2035" step="1">
+            <input type="number" id="anneeDebut" name="anneeDebut" data-type="nombre" data-sans-separateur min="2026" max="2035" step="1">
           </div>
         </div>
       </details>
@@ -253,18 +254,25 @@
       <div class="avertissement" role="note">
         <p><strong>Estimation pédagogique.</strong> Ce résultat découle uniquement des hypothèses que vous saisissez. Ce n’est pas un conseil fiscal, juridique ou social personnalisé : faites-le valider par votre expert-comptable avant toute décision.</p>
       </div>
+      <section class="impression-seule" id="dossier">
+        <p>Dossier établi le <span id="dossier-date"></span> · paramètres fiscaux vérifiés le <span id="dossier-verif"></span>.</p>
+        <h2 class="dossier-titre">Vos données</h2>
+        <div id="dossier-donnees"></div>
+        <h2 class="dossier-titre">Résultat</h2>
+        <div id="dossier-synthese"></div>
+      </section>
       <div class="alertes" id="alertes"></div>
 
-      <fieldset class="vues" id="vues">
+      <fieldset class="vues ecran-seul" id="vues">
         <legend>Point de vue</legend>
         <label><input type="radio" name="vue" value="consolide" checked> <span>Personne + société</span></label>
         <label><input type="radio" name="vue" value="personne"> <span>Personne</span></label>
         <label><input type="radio" name="vue" value="societe"> <span>Société</span></label>
         <label><input type="radio" name="vue" value="associe"> <span>Associé</span></label>
       </fieldset>
-      <p class="aide" id="aide-vue"></p>
+      <p class="aide ecran-seul" id="aide-vue"></p>
 
-      <div class="cartes">
+      <div class="cartes ecran-seul">
         <article class="carte-resultat" id="carte-A">
           <p class="lettre">SCÉNARIO A</p>
           <h3>Vous achetez la voiture</h3>
@@ -280,7 +288,7 @@
           <p class="badge cache" data-badge>Moins coûteux selon vos hypothèses</p>
         </article>
       </div>
-      <p class="ecart" id="ecart"></p>
+      <p class="ecart ecran-seul" id="ecart"></p>
 
       <section class="panneau" aria-labelledby="titre-graphique">
         <h3 id="titre-graphique">Ce qui compose chaque coût</h3>
@@ -289,7 +297,7 @@
         <p class="aide">À droite de l’axe : ce qui coûte. À gauche : ce qui rapporte (revente, impôt économisé, indemnités reçues). Le trait noir marque le coût net.</p>
       </section>
 
-      <section class="panneau" aria-labelledby="titre-sensibilite">
+      <section class="panneau ecran-seul" aria-labelledby="titre-sensibilite">
         <h3 id="titre-sensibilite">Et si vos hypothèses changeaient ?</h3>
         <div class="curseurs">
           <div class="champ">
@@ -308,7 +316,7 @@
 
       <details class="panneau" id="detail">
         <summary>Détail par poste et par année</summary>
-        <p class="aide">Montants en euros, actualisés si un taux d’actualisation est saisi. Un montant négatif est un gain. Le bouton « ? » affiche la formule et la source de chaque ligne.</p>
+        <p class="aide">Montants en euros, actualisés si un taux d’actualisation est saisi. Un montant négatif est un gain. <span class="ecran-seul">Le bouton « ? » affiche la formule et la source de chaque ligne.</span></p>
         <div class="table-defile" id="tableau-A"></div>
         <div class="table-defile" id="tableau-B"></div>
       </details>
@@ -318,26 +326,10 @@
         <div class="table-defile" id="tableau-statuts"></div>
       </details>
 
-      <section class="panneau scenarios" aria-labelledby="titre-scenarios">
-        <h3 id="titre-scenarios">Enregistrer et exporter</h3>
-        <div class="actions">
-          <label for="nom-scenario" class="sr-only">Nom du scénario</label>
-          <input type="text" id="nom-scenario" placeholder="Nom du scénario" maxlength="60">
-          <button type="button" class="btn btn--primaire" id="enregistrer">Enregistrer</button>
-        </div>
-        <div class="actions">
-          <label for="liste-scenarios" class="sr-only">Scénarios enregistrés</label>
-          <select id="liste-scenarios"></select>
-          <button type="button" class="btn btn--secondaire" id="charger">Ouvrir</button>
-          <button type="button" class="btn btn--secondaire" id="supprimer">Supprimer</button>
-        </div>
-        <div class="actions">
-          <button type="button" class="btn btn--secondaire" id="export-csv">Télécharger en CSV</button>
-          <button type="button" class="btn btn--secondaire" id="imprimer">Imprimer ou enregistrer en PDF</button>
-          <button type="button" class="btn btn--secondaire" id="tout-effacer">Effacer tous mes scénarios</button>
-        </div>
-        <p class="statut-message" id="message-scenarios" role="status"></p>
-        <p class="aide">Les scénarios sont conservés uniquement dans ce navigateur. Rien n’est envoyé à un serveur.</p>
+      <section class="panneau ecran-seul" aria-labelledby="titre-export">
+        <h3 id="titre-export">Exporter le dossier</h3>
+        <p class="aide">Le dossier PDF reprend vos données, le résultat pour chaque point de vue, les points à valider, le détail par année, la comparaison des trois statuts et les hypothèses. Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF ».</p>
+        <div class="actions"><button type="button" class="btn btn--primaire" id="imprimer">Télécharger le dossier PDF</button></div>
       </section>
 
       <section class="panneau hypotheses" aria-labelledby="titre-hypotheses">

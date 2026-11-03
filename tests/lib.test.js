@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { parametres } from './helpers.js';
 import { impotSocietes } from '../outils/lib/is.js';
-import { formatEuro, formatEuroCentimes, formatNombre, formatPourcent, formatDate, formatNombreCSV } from '../outils/lib/format.js';
+import { formatEuro, formatEuroCentimes, formatNombre, formatPourcent, formatDate } from '../outils/lib/format.js';
 import { chargerParametres, fichierPourAnnee, valeursPourAnnee, parametresARevoir, derniereVerification, joursEntre, aujourdhuiISO } from '../outils/lib/params.js';
 
 const espaces = (s) => s.replace(/[  ]/g, ' ');
@@ -21,7 +21,6 @@ describe('format', () => {
     expect(espaces(formatNombre(18000))).toBe('18 000');
     expect(espaces(formatPourcent(0.314))).toBe('31,4 %');
     expect(formatDate('2026-11-03')).toBe('3 novembre 2026');
-    expect(formatNombreCSV(1234.567)).toBe('1234,57');
   });
 });
 
