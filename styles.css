@@ -258,6 +258,13 @@ p { max-width: 62ch; }
 }
 .contact-block .contact-block__mail { margin-top: 20px; }
 
+/* ===== Mentions légales ===== */
+.legal { max-width: 760px; }
+.legal h2 { font-size: 1.25rem; margin-top: 40px; }
+.legal p { margin-top: 12px; }
+.legal a { text-decoration: underline; }
+.a-completer { background: #FDECEA; color: #6B1510; border: 1px dashed #B3261E; padding: 0 6px; border-radius: 4px; font-weight: 700; }
+
 /* ===== Footer ===== */
 .site-footer {
   background: var(--color-navy);
@@ -270,6 +277,7 @@ p { max-width: 62ch; }
 .site-footer__brand p { font-size: 0.8125rem; margin-top: 2px; }
 .site-footer__contact a { color: var(--color-white); font-weight: 600; }
 .site-footer__copy { font-size: 0.8125rem; }
+.site-footer__legal a { color: var(--color-blue-gray-light); text-decoration: underline; font-size: 0.8125rem; }
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {

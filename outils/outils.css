@@ -146,11 +146,7 @@ fieldset.champ { border: 0; padding: 0; margin: 0; }
 .formule { display: block; padding: 10px 14px; margin-top: 12px; white-space: pre-wrap; }
 .prose table { margin-top: 16px; }
 
-/* Mentions légales : champ à compléter */
-.a-completer { background: #FDECEA; color: #6B1510; border: 1px dashed var(--color-error); padding: 0 6px; border-radius: 4px; font-weight: 700; }
 
-/* Pied de page : lien mentions légales */
-.site-footer__legal a { color: var(--color-blue-gray-light); text-decoration: underline; font-size: 0.8125rem; }
 
 @media (max-width: 960px) {
   .outil-layout { grid-template-columns: 1fr; }
