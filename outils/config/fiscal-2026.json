@@ -285,6 +285,16 @@
       "verifieLe": "2026-11-03",
       "prochaineEcheance": "2027-01-31"
     },
+    "energie.prixKwhBornePublique": {
+      "libelle": "Prix moyen observé du kWh sur les bornes publiques (recharge normale, sans abonnement)",
+      "valeur": 0.43,
+      "unite": "€ TTC par kWh",
+      "reference": "Moyenne des prix sans abonnement des bornes publiques jusqu'à 50 kW au 14/10/2026, calculée à partir de la base nationale des points de recharge (data.gouv.fr). Bornes rapides : 0,52 €/kWh",
+      "source": "https://lesvoitures.fr/prix-recharge-voiture-electrique/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2026-12-01",
+      "indicatif": true
+    },
     "calcul.tauxActualisation": {
       "libelle": "Taux d'actualisation des flux futurs (indicatif)",
       "valeur": 0,

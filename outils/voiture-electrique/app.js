@@ -4,7 +4,7 @@
  * Tous les calculs sont faits par le moteur (engine/) ; rien n'est envoyé à un serveur.
  */
 import { chargerParametres, fichierPourAnnee, derniereVerification, valeursPourAnnee, aujourdhuiISO } from '../lib/params.js';
-import { formatEuro, formatNombre, formatPourcent, formatDate } from '../lib/format.js';
+import { formatEuro, formatEuroCentimes, formatNombre, formatPourcent, formatDate } from '../lib/format.js';
 import { simulate, synthese, totauxParPoste, valider, poidsVue, DEFAUTS, POSTES } from './engine/simulate.js';
 import { STATUTS, VUES, VUES_POUR, SCENARIOS, POSTES_LIBELLES, PAYEURS, LIGNES_A, LIGNES_B } from './libelles.js';
 
@@ -516,7 +516,9 @@ async function demarrer() {
     return;
   }
   $('date-verification').textContent = formatDate(derniereVerification(fichierPourAnnee(P, DEFAUTS.anneeDebut)));
-  ecrireEntrees(DEFAUTS);
+  const prixBorne = fichierPourAnnee(P, DEFAUTS.anneeDebut).parametres['energie.prixKwhBornePublique'];
+  ecrireEntrees({ ...DEFAUTS, prixKwh: prixBorne.valeur });
+  $('aide-prixKwh').innerHTML = `Proposé : prix moyen observé sur les bornes publiques, ${formatEuroCentimes(prixBorne.valeur)} le kWh (<a href="${echapper(prixBorne.source)}" target="_blank" rel="noopener">source</a>, vérifié le ${formatDate(prixBorne.verifieLe)}). Modifiez-le si vous rechargez surtout à domicile ou connaissez votre tarif.`;
   afficherLegende();
   form.addEventListener('input', recalculer);
   form.addEventListener('change', recalculer);
