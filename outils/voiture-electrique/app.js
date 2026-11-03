@@ -6,7 +6,7 @@
 import { chargerParametres, fichierPourAnnee, derniereVerification, valeursPourAnnee, aujourdhuiISO } from '../lib/params.js';
 import { formatEuro, formatNombre, formatPourcent, formatDate } from '../lib/format.js';
 import { simulate, synthese, totauxParPoste, valider, poidsVue, DEFAUTS, POSTES } from './engine/simulate.js';
-import { STATUTS, VUES, SCENARIOS, POSTES_LIBELLES, PAYEURS, LIGNES_A, LIGNES_B } from './libelles.js';
+import { STATUTS, VUES, VUES_POUR, SCENARIOS, POSTES_LIBELLES, PAYEURS, LIGNES_A, LIGNES_B } from './libelles.js';
 
 const CONFIG = '../config/';
 const COMPAT = new URLSearchParams(location.search).get('compat') === '1';
@@ -192,7 +192,7 @@ function afficherSynthese() {
   const duree = resultat.entrees.duree;
   $('ecart').textContent = s.moinsCouteux === 'egalite'
     ? `Selon vos hypothèses, les deux solutions coûtent autant sur ${duree} ans.`
-    : `Selon vos hypothèses, la solution la moins coûteuse sur ${duree} ans est ${s.moinsCouteux === 'A' ? 'l’achat personnel' : 'l’achat par la société'}, avec un écart de ${formatEuro(Math.abs(s.ecart))} (${VUES[vue].toLowerCase()}).`;
+    : `Selon vos hypothèses, la solution la moins coûteuse sur ${duree} ans est ${s.moinsCouteux === 'A' ? 'l’achat personnel' : 'l’achat par la société'}, avec un écart de ${formatEuro(Math.abs(s.ecart))} (coût pour ${VUES_POUR[vue]}).`;
 }
 
 /* ---------- Graphique en barres empilées ---------- */
@@ -465,7 +465,7 @@ function donneesSaisies() {
   });
 }
 
-/** Remplit la partie du dossier réservée à l'impression : données saisies et synthèse pour chaque point de vue. */
+/** Remplit la partie du dossier réservée à l'impression : données saisies et coût pour la personne, la société et l’associé. */
 function preparerDossier() {
   $('dossier-date').textContent = formatDate(aujourdhuiISO());
   $('dossier-verif').textContent = $('date-verification').textContent || '';
@@ -474,10 +474,11 @@ function preparerDossier() {
   $('dossier-donnees').innerHTML = donneesSaisies().map((b) =>
     `<table class="tableau tableau--dossier"><caption>${echapper(b.titre)}</caption><tbody>${b.lignes.map(([l, v]) => `<tr><th scope="row">${echapper(l)}</th><td>${echapper(v)}</td></tr>`).join('')}</tbody></table>`).join('');
   const vues = /** @type {import('./engine/simulate.js').Vue[]} */ (Object.keys(VUES)).filter((v) => v !== 'associe' || r.entrees.associe);
-  let html = `<table class="tableau"><caption>Coût sur ${r.entrees.duree} ans selon le point de vue</caption><thead><tr><th scope="col">Point de vue</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
+  let html = `<table class="tableau"><caption>Coût sur ${r.entrees.duree} ans</caption><thead><tr><th scope="col">Le coût pour</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
   for (const vue of vues) {
     const s = synthese(r, vue);
-    html += `<tr><th scope="row">${VUES[vue]}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux}</td></tr>`;
+    const pour = VUES_POUR[vue];
+    html += `<tr><th scope="row">${pour.charAt(0).toUpperCase() + pour.slice(1)}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux}</td></tr>`;
   }
   $('dossier-synthese').innerHTML = html + `</tbody></table><p class="aide">Scénario A : ${SCENARIOS.A.toLowerCase()}. Scénario B : ${SCENARIOS.B.toLowerCase()}. Le graphique et le détail par année qui suivent sont présentés en coût total (personne + société).</p>`;
 }

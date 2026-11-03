@@ -7,8 +7,8 @@
 <meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../outils.css?v=2">
-<link rel="modulepreload" href="app.js?v=2">
+<link rel="stylesheet" href="../outils.css?v=3">
+<link rel="modulepreload" href="app.js?v=3">
 </head>
 <body>
 <header class="site-header">
@@ -264,7 +264,7 @@
       <div class="alertes" id="alertes"></div>
 
       <fieldset class="vues ecran-seul" id="vues">
-        <legend>Point de vue</legend>
+        <legend>Le coût pour</legend>
         <label><input type="radio" name="vue" value="consolide" checked> <span>Personne + société</span></label>
         <label><input type="radio" name="vue" value="personne"> <span>Personne</span></label>
         <label><input type="radio" name="vue" value="societe"> <span>Société</span></label>
@@ -328,7 +328,7 @@
 
       <section class="panneau ecran-seul" aria-labelledby="titre-export">
         <h3 id="titre-export">Exporter le dossier</h3>
-        <p class="aide">Le dossier PDF reprend vos données, le résultat pour chaque point de vue, les points à valider, le détail par année, la comparaison des trois statuts et les hypothèses. Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF ».</p>
+        <p class="aide">Le dossier PDF reprend vos données, le coût pour la personne, la société et l’associé, les points à valider, le détail par année, la comparaison des trois statuts et les hypothèses. Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF ».</p>
         <div class="actions"><button type="button" class="btn btn--primaire" id="imprimer">Télécharger le dossier PDF</button></div>
       </section>
 
@@ -367,6 +367,6 @@
 </footer>
 <div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
 <script src="../../script.js"></script>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

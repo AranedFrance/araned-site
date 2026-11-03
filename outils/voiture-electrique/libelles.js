@@ -19,6 +19,14 @@ export const VUES = {
   associe: 'Coût pour l’associé',
 };
 
+/** Complément de « Le coût pour… ». @type {Record<string, string>} */
+export const VUES_POUR = {
+  consolide: 'la personne et la société',
+  personne: 'la personne',
+  societe: 'la société',
+  associe: 'l’associé',
+};
+
 /** @type {Record<string, string>} */
 export const SCENARIOS = {
   A: 'Achat personnel avec indemnités kilométriques',
