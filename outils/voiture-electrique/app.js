@@ -150,6 +150,7 @@ function recalculer() {
   initialiserSensibilite(false);
   afficherTableaux();
   if (/** @type {HTMLDetailsElement} */ ($('multi')).open) afficherMultiStatuts();
+  preparerDossier();
 }
 
 /** Paramètres des années simulées dont l'échéance de revue est dépassée. */
@@ -466,10 +467,10 @@ function donneesSaisies() {
 
 /** Remplit la partie du dossier réservée à l'impression : données saisies et synthèse pour chaque point de vue. */
 function preparerDossier() {
-  if (!resultat) return;
-  const r = resultat;
   $('dossier-date').textContent = formatDate(aujourdhuiISO());
   $('dossier-verif').textContent = $('date-verification').textContent || '';
+  if (!resultat) return;
+  const r = resultat;
   $('dossier-donnees').innerHTML = donneesSaisies().map((b) =>
     `<table class="tableau tableau--dossier"><caption>${echapper(b.titre)}</caption><tbody>${b.lignes.map(([l, v]) => `<tr><th scope="row">${echapper(l)}</th><td>${echapper(v)}</td></tr>`).join('')}</tbody></table>`).join('');
   const vues = /** @type {import('./engine/simulate.js').Vue[]} */ (Object.keys(VUES)).filter((v) => v !== 'associe' || r.entrees.associe);
@@ -516,13 +517,16 @@ async function demarrer() {
   });
   $('sens-reset').addEventListener('click', () => initialiserSensibilite(true));
   $('multi').addEventListener('toggle', () => { if (/** @type {HTMLDetailsElement} */ ($('multi')).open) afficherMultiStatuts(); });
-  $('imprimer').addEventListener('click', () => window.print());
+  $('imprimer').addEventListener('click', () => { avantImpression(); window.print(); });
   // Le dossier PDF a un format fixe : vue « personne + société », tous les détails ouverts.
   /** @type {HTMLDetailsElement[]} */
   let fermes = [];
   /** @type {HTMLInputElement | null} */
   let vueAvant = null;
-  window.addEventListener('beforeprint', () => {
+  let enImpression = false;
+  const avantImpression = () => {
+    if (enImpression) return;
+    enImpression = true;
     vueAvant = document.querySelector('input[name="vue"]:checked');
     /** @type {HTMLInputElement} */ (document.querySelector('input[name="vue"][value="consolide"]')).checked = true;
     fermes = /** @type {HTMLDetailsElement[]} */ (Array.from(document.querySelectorAll('.outil-resultats details:not([open])')));
@@ -531,8 +535,11 @@ async function demarrer() {
     afficherGraphique();
     afficherTableaux();
     afficherMultiStatuts();
-  });
+  };
+  window.addEventListener('beforeprint', avantImpression);
   window.addEventListener('afterprint', () => {
+    if (!enImpression) return;
+    enImpression = false;
     for (const d of fermes) d.open = false;
     if (vueAvant) vueAvant.checked = true;
     afficherSynthese();
