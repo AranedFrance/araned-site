@@ -163,6 +163,13 @@ describe('vues et agrégation', () => {
   it('égalité détectée', () => {
     const s = synthese({ A: { lignes: [] }, B: { lignes: [] }, pfu: 0 }, 'consolide');
     expect(s.moinsCouteux).toBe('egalite');
+    expect(s.ecartPct).toBe(0);
+  });
+  it('écart en % du scénario le plus cher', () => {
+    const s = synthese(r, 'consolide');
+    expect(s.ecartPct).toBeCloseTo(Math.abs(s.ecart) / Math.max(s.coutA, s.coutB), 10);
+    const negatif = synthese({ A: { lignes: [{ montant: -100, payeur: 'personne' }] }, B: { lignes: [{ montant: -300, payeur: 'personne' }] }, pfu: 0 }, 'consolide');
+    expect(negatif.ecartPct).toBeNull();
   });
   it('actualisation : flux en milieu d’année, revente en fin de période', () => {
     const a = simulate({ surcharges: { 'calcul.tauxActualisation': 0.03 } }, P);

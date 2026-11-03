@@ -128,12 +128,16 @@ export function synthese(r, vue) {
   const coutA = coutLignes(r.A.lignes, vue, r.pfu);
   const coutB = coutLignes(r.B.lignes, vue, r.pfu);
   const ecart = coutA - coutB;
+  const egalite = Math.abs(ecart) < 0.005;
+  // Économie relative : écart rapporté au coût du scénario le plus cher (null si ce coût n'est pas positif)
+  const plusCher = Math.max(coutA, coutB);
   return {
     vue,
     coutA,
     coutB,
     ecart,
-    moinsCouteux: Math.abs(ecart) < 0.005 ? 'egalite' : (ecart > 0 ? 'B' : 'A'),
+    ecartPct: egalite ? 0 : (plusCher > 0.005 ? Math.abs(ecart) / plusCher : null),
+    moinsCouteux: egalite ? 'egalite' : (ecart > 0 ? 'B' : 'A'),
     personne: { A: coutLignes(r.A.lignes, 'personne', r.pfu), B: coutLignes(r.B.lignes, 'personne', r.pfu) },
     societe: { A: coutLignes(r.A.lignes, 'societe', r.pfu), B: coutLignes(r.B.lignes, 'societe', r.pfu) },
   };

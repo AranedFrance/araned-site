@@ -206,7 +206,15 @@ function afficherSynthese() {
   const duree = resultat.entrees.duree;
   $('ecart').textContent = s.moinsCouteux === 'egalite'
     ? `Selon vos hypothèses, les deux solutions coûtent autant sur ${duree} ans.`
-    : `Selon vos hypothèses, la solution la moins coûteuse sur ${duree} ans est ${s.moinsCouteux === 'A' ? 'l’achat personnel' : 'l’achat par la société'}, avec un écart de ${formatEuro(Math.abs(s.ecart))} (coût pour ${VUES_POUR[vue]}).`;
+    : `Selon vos hypothèses, la solution la moins coûteuse sur ${duree} ans est ${s.moinsCouteux === 'A' ? 'l’achat personnel' : 'l’achat par la société'}, avec un écart de ${formatEuro(Math.abs(s.ecart))}${s.ecartPct === null ? '' : `, soit ${texteEcartPct(s)} de moins que l’autre solution`} (coût pour ${VUES_POUR[vue]}).`;
+}
+
+/**
+ * Écart en % du scénario le plus cher, arrondi à l'unité.
+ * @param {{ ecartPct: number | null }} s
+ */
+function texteEcartPct(s) {
+  return s.ecartPct === null ? '—' : formatPourcent(Math.round(s.ecartPct * 100) / 100);
 }
 
 /* ---------- Graphique en barres empilées ---------- */
@@ -336,10 +344,11 @@ function afficherSensibilite() {
   $('sens-km-val').textContent = formatNombre(km) + ' km';
   $('sens-prix-val').textContent = formatEuro(prix);
   const ecartPour = (/** @type {number} */ k) => synthese(simulate({ ...e, kmPro: k, prix }, P), vue).ecart;
-  const ecart = ecartPour(km);
+  const sCourant = synthese(simulate({ ...e, kmPro: km, prix }, P), vue);
+  const ecart = sCourant.ecart;
   $('sens-ecart').textContent = Math.abs(ecart) < 0.5
     ? 'Écart A − B : nul'
-    : `Écart A − B : ${formatEuro(ecart)} — ${ecart > 0 ? 'l’achat par la société' : 'l’achat personnel'} est moins coûteux selon ces hypothèses.`;
+    : `Écart A − B : ${formatEuro(ecart)}${sCourant.ecartPct === null ? '' : ` (${texteEcartPct(sCourant)})`} — ${ecart > 0 ? 'l’achat par la société' : 'l’achat personnel'} est moins coûteux selon ces hypothèses.`;
   // Courbe de l'écart selon les km professionnels, au prix choisi
   const n = 24;
   const points = Array.from({ length: n + 1 }, (_, i) => {
@@ -434,11 +443,11 @@ function afficherTableaux() {
 function afficherMultiStatuts() {
   if (!entreesCourantes) return;
   const vue = vueCourante();
-  let html = `<table class="tableau"><caption>${VUES[vue]}, même dossier pour chaque statut</caption><thead><tr><th scope="col">Statut</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
+  let html = `<table class="tableau"><caption>${VUES[vue]}, même dossier pour chaque statut</caption><thead><tr><th scope="col">Statut</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Écart en %</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
   for (const [statut, libelle] of Object.entries(STATUTS)) {
     const s = synthese(simulate({ ...entreesCourantes, statut: /** @type {any} */ (statut) }, P), vue);
     const choix = s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux;
-    html += `<tr><th scope="row">${libelle}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${choix}</td></tr>`;
+    html += `<tr><th scope="row">${libelle}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${texteEcartPct(s)}</td><td>${choix}</td></tr>`;
   }
   $('tableau-statuts').innerHTML = html + '</tbody></table>';
 }
@@ -489,13 +498,13 @@ function preparerDossier() {
   $('dossier-donnees').innerHTML = donneesSaisies().map((b) =>
     `<table class="tableau tableau--dossier"><caption>${echapper(b.titre)}</caption><tbody>${b.lignes.map(([l, v]) => `<tr><th scope="row">${echapper(l)}</th><td>${echapper(v)}</td></tr>`).join('')}</tbody></table>`).join('');
   const vues = /** @type {import('./engine/simulate.js').Vue[]} */ (Object.keys(VUES)).filter((v) => v !== 'associe' || r.entrees.associe);
-  let html = `<table class="tableau"><caption>Coût sur ${r.entrees.duree} ans</caption><thead><tr><th scope="col">Le coût pour</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
+  let html = `<table class="tableau"><caption>Coût sur ${r.entrees.duree} ans</caption><thead><tr><th scope="col">Le coût pour</th><th scope="col">Scénario A</th><th scope="col">Scénario B</th><th scope="col">Écart A − B</th><th scope="col">Écart en %</th><th scope="col">Moins coûteux selon vos hypothèses</th></tr></thead><tbody>`;
   for (const vue of vues) {
     const s = synthese(r, vue);
     const pour = VUES_POUR[vue];
-    html += `<tr><th scope="row">${pour.charAt(0).toUpperCase() + pour.slice(1)}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux}</td></tr>`;
+    html += `<tr><th scope="row">${pour.charAt(0).toUpperCase() + pour.slice(1)}</th><td>${formatEuro(s.coutA)}</td><td>${formatEuro(s.coutB)}</td><td>${formatEuro(s.ecart)}</td><td>${texteEcartPct(s)}</td><td>${s.moinsCouteux === 'egalite' ? 'Égalité' : 'Scénario ' + s.moinsCouteux}</td></tr>`;
   }
-  $('dossier-synthese').innerHTML = html + `</tbody></table><p class="aide">Scénario A : ${SCENARIOS.A.toLowerCase()}. Scénario B : ${SCENARIOS.B.toLowerCase()}. Le graphique et le détail par année qui suivent sont présentés en coût total (personne + société).</p>`;
+  $('dossier-synthese').innerHTML = html + `</tbody></table><p class="aide">Scénario A : ${SCENARIOS.A.toLowerCase()}. Scénario B : ${SCENARIOS.B.toLowerCase()}. L’écart en % est rapporté au coût du scénario le plus cher. Le graphique et le détail par année qui suivent sont présentés en coût total (personne + société).</p>`;
 }
 
 /* ---------- Utilitaires ---------- */
