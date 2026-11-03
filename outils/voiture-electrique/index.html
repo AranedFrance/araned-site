@@ -7,8 +7,8 @@
 <meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../outils.css?v=5">
-<link rel="modulepreload" href="app.js?v=5">
+<link rel="stylesheet" href="../outils.css?v=6">
+<link rel="modulepreload" href="app.js?v=6">
 </head>
 <body>
 <header class="site-header">
@@ -166,88 +166,76 @@
       <details>
         <summary>4. Réglages fiscaux</summary>
         <div class="bloc">
-          <div class="ligne-2">
-            <div class="champ">
-              <label for="dureeAmort">Durée d’amortissement</label>
-              <select id="dureeAmort" name="dureeAmort" data-type="nombre"><option value="4">4 ans</option><option value="5">5 ans</option></select>
-            </div>
-            <div class="champ">
-              <label for="batterie">Batterie facturée à part (€)</label>
-              <input type="number" id="batterie" name="batterie" data-type="nombre" min="0" step="500" aria-describedby="err-batterie">
-              <span class="erreur" id="err-batterie" aria-live="polite"></span>
-            </div>
+          <div class="champ">
+            <label for="s-tmi">Taux marginal d’impôt sur le revenu<span class="a-ajuster">à ajuster</span></label>
+            <select id="s-tmi" name="s:ir.tmi" data-type="nombre" data-pct aria-describedby="aide-tmi"><option value="0">0 %</option><option value="11">11 %</option><option value="30">30 %</option><option value="41">41 %</option><option value="45">45 %</option></select>
+            <span class="aide" id="aide-tmi">La tranche la plus haute de votre barème d’impôt sur le revenu.</span>
           </div>
           <label class="choix"><input type="checkbox" name="deplacementsJustifies"> <span>Les trajets professionnels sont justifiés (dates, motifs, distances)</span></label>
-          <fieldset class="champ" id="bloc-methode">
-            <legend>Évaluation de l’avantage en nature</legend>
-            <label class="choix"><input type="radio" name="methodeAEN" value="auto"> <span>La plus favorable, année par année</span></label>
-            <label class="choix"><input type="radio" name="methodeAEN" value="forfait"> <span>Forfait annuel</span></label>
-            <label class="choix"><input type="radio" name="methodeAEN" value="reel"> <span>Dépenses réelles</span></label>
-          </fieldset>
-          <p class="aide cache" id="note-tns">Pour un gérant majoritaire, l’avantage est évalué d’après les dépenses réelles.</p>
           <label class="choix"><input type="checkbox" name="electricitePriseEnCharge"> <span>La société paie aussi l’électricité des trajets privés</span></label>
-          <label class="choix"><input type="checkbox" name="abattementIR"> <span>Appliquer la déduction forfaitaire de 10 % pour frais professionnels à l’impôt sur le revenu</span></label>
           <label class="choix cache" id="bloc-cotisTNS"><input type="checkbox" name="cotisationsTNSParSociete"> <span>La société paie les cotisations du gérant sur l’avantage</span></label>
 
-          <p class="sous-titre">Taux à adapter à votre situation</p>
-          <div class="ligne-2">
-            <div class="champ">
-              <label for="s-tmi">Taux marginal d’impôt (%)<span class="a-ajuster">à ajuster</span></label>
-              <input type="number" id="s-tmi" name="s:ir.tmi" data-type="nombre" data-pct min="0" max="100" step="1">
-            </div>
-            <div class="champ">
-              <label for="s-actu">Taux d’actualisation (%)<span class="a-ajuster">à ajuster</span></label>
-              <input type="number" id="s-actu" name="s:calcul.tauxActualisation" data-type="nombre" data-pct min="0" max="20" step="0.5">
-            </div>
-          </div>
+          <details class="avances">
+            <summary>Réglages avancés, à voir avec votre expert-comptable</summary>
+            <div class="bloc">
+              <p class="aide">Les valeurs par défaut conviennent pour une première estimation. Les points marqués en orange ne sont pas tranchés par les textes : le résultat vous signale quand ils comptent.</p>
+              <div class="ligne-2">
+                <div class="champ">
+                  <label for="dureeAmort">Durée d’amortissement</label>
+                  <select id="dureeAmort" name="dureeAmort" data-type="nombre"><option value="4">4 ans</option><option value="5">5 ans</option></select>
+                </div>
+                <div class="champ">
+                  <label for="batterie">Batterie facturée à part (€)</label>
+                  <input type="number" id="batterie" name="batterie" data-type="nombre" min="0" step="500" aria-describedby="err-batterie">
+                  <span class="erreur" id="err-batterie" aria-live="polite"></span>
+                </div>
+              </div>
+              <fieldset class="champ" id="bloc-methode">
+                <legend>Évaluation de l’avantage en nature</legend>
+                <label class="choix"><input type="radio" name="methodeAEN" value="auto"> <span>La plus favorable, année par année</span></label>
+                <label class="choix"><input type="radio" name="methodeAEN" value="forfait"> <span>Forfait annuel</span></label>
+                <label class="choix"><input type="radio" name="methodeAEN" value="reel"> <span>Dépenses réelles</span></label>
+              </fieldset>
+              <p class="aide cache" id="note-tns">Pour un gérant majoritaire, l’avantage est évalué d’après les dépenses réelles.</p>
+              <label class="choix"><input type="checkbox" name="abattementIR"> <span>Déduction de 10 % pour frais professionnels sur l’impôt sur le revenu</span></label>
+              <div class="champ">
+                <label for="s-actu">Taux d’actualisation (%)</label>
+                <input type="number" id="s-actu" name="s:calcul.tauxActualisation" data-type="nombre" data-pct min="0" max="20" step="0.5">
+              </div>
+              <div class="ligne-2">
+                <div class="champ">
+                  <label for="s-patronal">Cotisations patronales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+                  <input type="number" id="s-patronal" name="s:social.tauxPatronalAEN" data-type="nombre" data-pct min="0" max="100" step="1">
+                </div>
+                <div class="champ">
+                  <label for="s-salarial">Cotisations salariales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+                  <input type="number" id="s-salarial" name="s:social.tauxSalarialAEN" data-type="nombre" data-pct min="0" max="100" step="1">
+                </div>
+              </div>
+              <div class="champ">
+                <label for="s-tns">Cotisations du gérant majoritaire sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+                <input type="number" id="s-tns" name="s:social.tauxTNS" data-type="nombre" data-pct min="0" max="100" step="1">
+              </div>
 
-          <p class="sous-titre">Points à faire valider par votre expert-comptable</p>
-          <div class="a-valider">
-            <label class="choix"><input type="checkbox" name="s:ik.estimerPartNonDeductible"> <span>Estimer la part des indemnités kilométriques non déductible (voiture personnelle de plus de <span data-param="amort.plafondVE">—</span>)</span></label>
-            <p>Aucune méthode officielle n’encadre ce calcul : la formule utilisée est une estimation.</p>
-          </div>
-          <div class="a-valider">
-            <label class="choix"><input type="checkbox" name="s:aen.abattementTNS"> <span>Appliquer l’abattement électrique au gérant majoritaire</span></label>
-            <p>Cet abattement est prévu pour les salariés et assimilés ; son application à un travailleur non salarié n’est pas confirmée.</p>
-          </div>
-          <div class="a-valider">
-            <label class="choix"><input type="checkbox" name="s:aen.electriciteExclue"> <span>Ne pas compter l’électricité payée par la société dans l’avantage en nature</span></label>
-            <p>Règle relevée dans une source non officielle ; sa portée et sa durée restent à confirmer auprès de l’Urssaf.</p>
-          </div>
-          <div class="a-valider">
-            <div class="champ">
-              <label for="s-cession">Impôt sur la revente par la société</label>
-              <select id="s-cession" name="s:cession.methode">
-                <option value="origine">Plus-value calculée sur la valeur comptable</option>
-                <option value="reintegration">Plus-value diminuée de l’amortissement non déduit</option>
-              </select>
-            </div>
-            <p>Le traitement de la cession quand une partie de l’amortissement n’a pas été déduite reste à valider.</p>
-          </div>
-          <div class="a-valider">
-            <div class="ligne-2">
-              <div class="champ">
-                <label for="s-patronal">Cotisations patronales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
-                <input type="number" id="s-patronal" name="s:social.tauxPatronalAEN" data-type="nombre" data-pct min="0" max="100" step="1">
-              </div>
-              <div class="champ">
-                <label for="s-salarial">Cotisations salariales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
-                <input type="number" id="s-salarial" name="s:social.tauxSalarialAEN" data-type="nombre" data-pct min="0" max="100" step="1">
+              <div class="a-valider">
+                <label class="choix"><input type="checkbox" name="s:ik.estimerPartNonDeductible"> <span>Estimer la part non déductible des indemnités (voiture de plus de <span data-param="amort.plafondVE">—</span>)</span></label>
+                <label class="choix"><input type="checkbox" name="s:aen.abattementTNS"> <span>Appliquer l’abattement électrique au gérant majoritaire</span></label>
+                <label class="choix"><input type="checkbox" name="s:aen.electriciteExclue"> <span>Exclure de l’avantage l’électricité payée par la société</span></label>
+                <div class="champ">
+                  <label for="s-cession">Impôt sur la revente par la société</label>
+                  <select id="s-cession" name="s:cession.methode">
+                    <option value="origine">Plus-value sur la valeur comptable</option>
+                    <option value="reintegration">Plus-value diminuée de l’amortissement non déduit</option>
+                  </select>
+                </div>
+                <div class="champ">
+                  <label for="s-reval">Revalorisation du barème kilométrique (%)</label>
+                  <input type="number" id="s-reval" name="s:ik.revalorisation" data-type="nombre" data-pct min="0" max="50" step="1">
+                </div>
+                <p>Points non tranchés par les textes : la méthode est détaillée dans la <a href="../methode-voiture-electrique.html">page méthode</a>.</p>
               </div>
             </div>
-            <div class="champ">
-              <label for="s-tns">Cotisations du gérant majoritaire sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
-              <input type="number" id="s-tns" name="s:social.tauxTNS" data-type="nombre" data-pct min="0" max="100" step="1">
-            </div>
-            <p>Taux indicatifs : remplacez-les par ceux de votre paie ou de votre dernier appel de cotisations.</p>
-          </div>
-          <div class="a-valider">
-            <div class="champ">
-              <label for="s-reval">Revalorisation du barème kilométrique (%)</label>
-              <input type="number" id="s-reval" name="s:ik.revalorisation" data-type="nombre" data-pct min="0" max="50" step="1">
-            </div>
-            <p>Le barème des revenus 2026 n’est pas encore publié ; le dernier barème connu est utilisé. Une hausse est en discussion au Parlement.</p>
-          </div>
+          </details>
         </div>
       </details>
     </form>
@@ -369,6 +357,6 @@
 </footer>
 <div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
 <script src="../../script.js"></script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>

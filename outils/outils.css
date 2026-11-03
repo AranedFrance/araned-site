@@ -46,6 +46,9 @@ fieldset.champ { border: 0; padding: 0; margin: 0; }
 .a-ajuster { display: inline-block; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: var(--color-alert-bg); color: var(--color-alert-text); border: 1px solid var(--color-alert-border); border-radius: 4px; padding: 0 6px; margin-left: 6px; vertical-align: middle; }
 .a-valider { border-left: 4px solid var(--color-alert-border); background: var(--color-alert-bg); padding: 12px 14px; border-radius: 6px; display: grid; gap: 8px; }
 .a-valider p { font-size: 0.8125rem; color: var(--color-alert-text); max-width: none; }
+.a-valider a { text-decoration: underline; }
+.outil-form details.avances { background: var(--color-white); margin: 4px 0 0; }
+.outil-form details.avances summary { font-size: 0.9375rem; }
 .sous-titre { font-family: var(--font-heading); font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); margin-top: 8px; }
 .cache { display: none !important; }
 .impression-seule { display: none; }

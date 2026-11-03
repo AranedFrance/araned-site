@@ -1,0 +1,7 @@
+# Outils : les navigateurs revérifient scripts, styles et paramètres à chaque visite
+# (réponse 304 si rien n'a changé), pour ne jamais mélanger deux versions de modules.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|json|html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

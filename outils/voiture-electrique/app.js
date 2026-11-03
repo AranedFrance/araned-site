@@ -460,7 +460,7 @@ function donneesSaisies() {
     const lignes = [];
     const radiosVus = new Set();
     for (const el of /** @type {NodeListOf<HTMLInputElement|HTMLSelectElement>} */ (details.querySelectorAll('input[name], select[name]'))) {
-      if (el.closest('.cache')) continue;
+      if (el.closest('.cache') || el.closest('details') !== details) continue;
       if (el instanceof HTMLInputElement && el.type === 'radio') {
         if (radiosVus.has(el.name)) continue;
         radiosVus.add(el.name);
