@@ -142,6 +142,7 @@ function recalculer() {
       $(id).querySelector('[data-montant]').textContent = '—';
       $(id).querySelector('[data-repartition]').textContent = '';
       $(id).querySelector('[data-badge]').classList.add('cache');
+      $(id).querySelector('[data-gain]').classList.add('cache');
     }
     $('ecart').textContent = '';
     return;
@@ -202,6 +203,11 @@ function afficherSynthese() {
     const gagne = s.moinsCouteux === k;
     carte.classList.toggle('est-moins-couteux', gagne);
     carte.querySelector('[data-badge]').classList.toggle('cache', !gagne);
+    const gain = carte.querySelector('[data-gain]');
+    gain.classList.toggle('cache', !gagne);
+    gain.innerHTML = gagne
+      ? `−${formatEuro(Math.abs(s.ecart))}${s.ecartPct === null ? '' : ` (−${texteEcartPct(s)})`}<span>par rapport au scénario ${k === 'A' ? 'B' : 'A'}</span>`
+      : '';
   }
   const duree = resultat.entrees.duree;
   $('ecart').textContent = s.moinsCouteux === 'egalite'

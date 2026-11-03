@@ -7,8 +7,8 @@
 <meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../outils.css?v=7">
-<link rel="modulepreload" href="app.js?v=7">
+<link rel="stylesheet" href="../outils.css?v=8">
+<link rel="modulepreload" href="app.js?v=8">
 </head>
 <body>
 <header class="site-header">
@@ -268,6 +268,7 @@
           <h3>Vous achetez la voiture</h3>
           <p class="montant" data-montant>—</p>
           <p class="repartition" data-repartition></p>
+          <p class="gain cache" data-gain></p>
           <p class="badge cache" data-badge>Moins coûteux selon vos hypothèses</p>
         </article>
         <article class="carte-resultat" id="carte-B">
@@ -275,6 +276,7 @@
           <h3>La société achète la voiture</h3>
           <p class="montant" data-montant>—</p>
           <p class="repartition" data-repartition></p>
+          <p class="gain cache" data-gain></p>
           <p class="badge cache" data-badge>Moins coûteux selon vos hypothèses</p>
         </article>
       </div>
@@ -357,6 +359,6 @@
 </footer>
 <div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
 <script src="../../script.js"></script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>

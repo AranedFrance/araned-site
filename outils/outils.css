@@ -84,6 +84,8 @@ fieldset.champ { border: 0; padding: 0; margin: 0; }
 .carte-resultat .lettre { font-family: var(--font-heading); font-weight: 800; color: var(--color-blue-gray); font-size: 0.8125rem; letter-spacing: 0.1em; }
 .carte-resultat .montant { font-family: var(--font-heading); font-weight: 800; font-size: 2rem; margin-top: 8px; }
 .carte-resultat .repartition { font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 4px; }
+.carte-resultat .gain { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--color-ok-text); margin-top: 10px; }
+.carte-resultat .gain span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; }
 .carte-resultat.est-moins-couteux { border: 2px solid var(--color-navy); }
 .badge { display: inline-block; margin-top: 10px; font-size: 0.75rem; font-weight: 700; background: var(--color-ok-bg); color: var(--color-ok-text); padding: 2px 8px; border-radius: 4px; }
 .ecart { font-family: var(--font-heading); font-weight: 600; font-size: 1rem; }
