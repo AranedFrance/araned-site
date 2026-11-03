@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voiture électrique : achat personnel ou par la société — Outils ARANED</title>
+<meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../outils.css">
+<link rel="modulepreload" href="app.js">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../../index.html" class="site-header__logo" aria-label="ARANED — Accueil">
+      <img src="../../assets/logo-horizontal.svg" alt="ARANED" height="36">
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <ul class="site-nav__list">
+        <li><a href="../../index.html">Accueil</a></li>
+        <li><a href="../../approche.html">Approche</a></li>
+        <li><a href="../../ecosysteme.html">Écosystème</a></li>
+        <li><a href="../../a-propos.html">À propos</a></li>
+        <li><a href="../index.html" class="is-active" aria-current="page">Outils</a></li>
+        <li><a href="../../contact.html" class="btn btn--cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="outil-hero">
+    <div class="container">
+      <p class="section__eyebrow"><a href="../index.html">Outils pour dirigeants</a></p>
+      <h1>Voiture électrique : l’acheter soi-même ou la faire acheter par sa société ?</h1>
+      <p>Deux montages comparés sur toute la durée de détention : vous achetez la voiture et votre société vous rembourse vos trajets professionnels, ou la société l’achète et vous la confie, y compris pour vos trajets privés.</p>
+      <p class="outil-meta">Paramètres fiscaux vérifiés le <span id="date-verification">—</span> · <a href="../methode-voiture-electrique.html">Méthode de calcul et sources</a> · Les données saisies restent dans votre navigateur.</p>
+    </div>
+  </section>
+
+  <div class="container outil-layout">
+    <form class="outil-form" id="formulaire" novalidate aria-label="Données de votre situation">
+      <details open>
+        <summary>1. Votre profil</summary>
+        <div class="bloc">
+          <fieldset class="champ">
+            <legend>Votre statut dans la société</legend>
+            <label class="choix"><input type="radio" name="statut" value="assimile"> <span>Président de SAS, ou gérant minoritaire ou égalitaire de SARL</span></label>
+            <label class="choix"><input type="radio" name="statut" value="tns"> <span>Gérant majoritaire de SARL (travailleur non salarié)</span></label>
+            <label class="choix"><input type="radio" name="statut" value="salarie"> <span>Salarié</span></label>
+          </fieldset>
+          <label class="choix"><input type="checkbox" name="associe"> <span>Je détiens des parts ou actions de la société</span></label>
+          <label class="choix"><input type="checkbox" name="eligibleTauxReduit"> <span>La société bénéficie du taux réduit d’impôt sur les sociétés</span></label>
+          <div class="champ">
+            <label for="benefice">Bénéfice imposable annuel de la société, avant cette opération (€)</label>
+            <input type="number" id="benefice" name="benefice" data-type="nombre" step="1000" inputmode="numeric" aria-describedby="err-benefice">
+            <span class="erreur" id="err-benefice" aria-live="polite"></span>
+          </div>
+          <label class="choix cache" id="bloc-confirmation"><input type="checkbox" name="confirmationBeneficeNegatif"> <span>Je confirme que la société est en perte</span></label>
+          <div class="champ">
+            <label for="anneeDebut">Année de mise en service</label>
+            <input type="number" id="anneeDebut" name="anneeDebut" data-type="nombre" min="2026" max="2035" step="1">
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>2. La voiture et son usage</summary>
+        <div class="bloc">
+          <div class="champ">
+            <label for="prix">Prix d’achat TTC, avant aides (€)</label>
+            <input type="number" id="prix" name="prix" data-type="nombre" min="0" step="500" inputmode="numeric" aria-describedby="err-prix">
+            <span class="erreur" id="err-prix" aria-live="polite"></span>
+          </div>
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="revente">Prix de revente prévu (€)</label>
+              <input type="number" id="revente" name="revente" data-type="nombre" min="0" step="500" inputmode="numeric">
+            </div>
+            <div class="champ">
+              <label for="duree">Durée de détention</label>
+              <select id="duree" name="duree" data-type="nombre" aria-describedby="err-duree">
+                <option value="3">3 ans</option><option value="4">4 ans</option><option value="5">5 ans</option><option value="6">6 ans</option>
+              </select>
+              <span class="erreur" id="err-duree" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="cv">Puissance fiscale</label>
+            <select id="cv" name="cv" data-type="nombre">
+              <option value="3">3 CV ou moins</option><option value="4">4 CV</option><option value="5">5 CV</option><option value="6">6 CV</option><option value="7">7 CV ou plus</option>
+            </select>
+          </div>
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="kmTotal">Kilomètres par an</label>
+              <input type="number" id="kmTotal" name="kmTotal" data-type="nombre" min="0" step="500" inputmode="numeric">
+            </div>
+            <div class="champ">
+              <label for="kmPro">dont trajets professionnels</label>
+              <input type="number" id="kmPro" name="kmPro" data-type="nombre" min="0" step="500" inputmode="numeric" aria-describedby="err-kmPro">
+              <span class="erreur" id="err-kmPro" aria-live="polite"></span>
+            </div>
+          </div>
+          <label class="choix"><input type="checkbox" name="ecoScore"> <span>Le modèle figure sur la liste des véhicules éco-scorés de l’Ademe</span></label>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Aides et frais annuels</summary>
+        <div class="bloc">
+          <div class="champ">
+            <label for="primeParticulier">Aide perçue si vous achetez vous-même (€)</label>
+            <input type="number" id="primeParticulier" name="primeParticulier" data-type="nombre" min="0" step="100" aria-describedby="aide-primeParticulier err-primeParticulier">
+            <span class="aide" id="aide-primeParticulier">Par exemple la prime « Coup de pouce » financée par les certificats d’économies d’énergie.</span>
+            <span class="erreur" id="err-primeParticulier" aria-live="polite"></span>
+          </div>
+          <div class="champ">
+            <label for="primeSociete">Aide perçue si la société achète (€)</label>
+            <input type="number" id="primeSociete" name="primeSociete" data-type="nombre" min="0" step="100" aria-describedby="err-primeSociete">
+            <span class="erreur" id="err-primeSociete" aria-live="polite"></span>
+          </div>
+          <div class="champ">
+            <label for="traitementPrimeSociete">Cette aide est…</label>
+            <select id="traitementPrimeSociete" name="traitementPrimeSociete">
+              <option value="reduction">déduite directement de la facture</option>
+              <option value="imposable">versée à part, et imposable</option>
+              <option value="nette">versée à part, sans impôt</option>
+            </select>
+          </div>
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="assurance">Assurance par an (€ TTC)</label>
+              <input type="number" id="assurance" name="assurance" data-type="nombre" min="0" step="50">
+            </div>
+            <div class="champ">
+              <label for="entretien">Entretien et pneus par an (€ TTC)</label>
+              <input type="number" id="entretien" name="entretien" data-type="nombre" min="0" step="50">
+            </div>
+          </div>
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="consoKwh100">Consommation (kWh pour 100 km)</label>
+              <input type="number" id="consoKwh100" name="consoKwh100" data-type="nombre" min="0" step="0.5">
+            </div>
+            <div class="champ">
+              <label for="prixKwh">Prix moyen du kWh (€ TTC)</label>
+              <input type="number" id="prixKwh" name="prixKwh" data-type="nombre" min="0" step="0.01">
+            </div>
+          </div>
+          <div class="champ">
+            <label for="autresFrais">Autres frais par an (€ TTC)</label>
+            <input type="number" id="autresFrais" name="autresFrais" data-type="nombre" min="0" step="50" aria-describedby="aide-autresFrais">
+            <span class="aide" id="aide-autresFrais">Stationnement, péages, recharge d’une borne à domicile…</span>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. Réglages fiscaux</summary>
+        <div class="bloc">
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="dureeAmort">Durée d’amortissement</label>
+              <select id="dureeAmort" name="dureeAmort" data-type="nombre"><option value="4">4 ans</option><option value="5">5 ans</option></select>
+            </div>
+            <div class="champ">
+              <label for="batterie">Batterie facturée à part (€)</label>
+              <input type="number" id="batterie" name="batterie" data-type="nombre" min="0" step="500" aria-describedby="err-batterie">
+              <span class="erreur" id="err-batterie" aria-live="polite"></span>
+            </div>
+          </div>
+          <label class="choix"><input type="checkbox" name="deplacementsJustifies"> <span>Les trajets professionnels sont justifiés (dates, motifs, distances)</span></label>
+          <fieldset class="champ" id="bloc-methode">
+            <legend>Évaluation de l’avantage en nature</legend>
+            <label class="choix"><input type="radio" name="methodeAEN" value="auto"> <span>La plus favorable, année par année</span></label>
+            <label class="choix"><input type="radio" name="methodeAEN" value="forfait"> <span>Forfait annuel</span></label>
+            <label class="choix"><input type="radio" name="methodeAEN" value="reel"> <span>Dépenses réelles</span></label>
+          </fieldset>
+          <p class="aide cache" id="note-tns">Pour un gérant majoritaire, l’avantage est évalué d’après les dépenses réelles.</p>
+          <label class="choix"><input type="checkbox" name="electricitePriseEnCharge"> <span>La société paie aussi l’électricité des trajets privés</span></label>
+          <label class="choix"><input type="checkbox" name="abattementIR"> <span>Appliquer la déduction forfaitaire de 10 % pour frais professionnels à l’impôt sur le revenu</span></label>
+          <label class="choix cache" id="bloc-cotisTNS"><input type="checkbox" name="cotisationsTNSParSociete"> <span>La société paie les cotisations du gérant sur l’avantage</span></label>
+
+          <p class="sous-titre">Taux à adapter à votre situation</p>
+          <div class="ligne-2">
+            <div class="champ">
+              <label for="s-tmi">Taux marginal d’impôt (%)<span class="a-ajuster">à ajuster</span></label>
+              <input type="number" id="s-tmi" name="s:ir.tmi" data-type="nombre" data-pct min="0" max="100" step="1">
+            </div>
+            <div class="champ">
+              <label for="s-actu">Taux d’actualisation (%)<span class="a-ajuster">à ajuster</span></label>
+              <input type="number" id="s-actu" name="s:calcul.tauxActualisation" data-type="nombre" data-pct min="0" max="20" step="0.5">
+            </div>
+          </div>
+
+          <p class="sous-titre">Points à faire valider par votre expert-comptable</p>
+          <div class="a-valider">
+            <label class="choix"><input type="checkbox" name="s:ik.estimerPartNonDeductible"> <span>Estimer la part des indemnités kilométriques non déductible (voiture personnelle de plus de <span data-param="amort.plafondVE">—</span>)</span></label>
+            <p>Aucune méthode officielle n’encadre ce calcul : la formule utilisée est une estimation.</p>
+          </div>
+          <div class="a-valider">
+            <label class="choix"><input type="checkbox" name="s:aen.abattementTNS"> <span>Appliquer l’abattement électrique au gérant majoritaire</span></label>
+            <p>Cet abattement est prévu pour les salariés et assimilés ; son application à un travailleur non salarié n’est pas confirmée.</p>
+          </div>
+          <div class="a-valider">
+            <label class="choix"><input type="checkbox" name="s:aen.electriciteExclue"> <span>Ne pas compter l’électricité payée par la société dans l’avantage en nature</span></label>
+            <p>Règle relevée dans une source non officielle ; sa portée et sa durée restent à confirmer auprès de l’Urssaf.</p>
+          </div>
+          <div class="a-valider">
+            <div class="champ">
+              <label for="s-cession">Impôt sur la revente par la société</label>
+              <select id="s-cession" name="s:cession.methode">
+                <option value="origine">Plus-value calculée sur la valeur comptable</option>
+                <option value="reintegration">Plus-value diminuée de l’amortissement non déduit</option>
+              </select>
+            </div>
+            <p>Le traitement de la cession quand une partie de l’amortissement n’a pas été déduite reste à valider.</p>
+          </div>
+          <div class="a-valider">
+            <div class="ligne-2">
+              <div class="champ">
+                <label for="s-patronal">Cotisations patronales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+                <input type="number" id="s-patronal" name="s:social.tauxPatronalAEN" data-type="nombre" data-pct min="0" max="100" step="1">
+              </div>
+              <div class="champ">
+                <label for="s-salarial">Cotisations salariales sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+                <input type="number" id="s-salarial" name="s:social.tauxSalarialAEN" data-type="nombre" data-pct min="0" max="100" step="1">
+              </div>
+            </div>
+            <div class="champ">
+              <label for="s-tns">Cotisations du gérant majoritaire sur l’avantage (%)<span class="a-ajuster">à ajuster</span></label>
+              <input type="number" id="s-tns" name="s:social.tauxTNS" data-type="nombre" data-pct min="0" max="100" step="1">
+            </div>
+            <p>Taux indicatifs : remplacez-les par ceux de votre paie ou de votre dernier appel de cotisations.</p>
+          </div>
+          <div class="a-valider">
+            <div class="champ">
+              <label for="s-reval">Revalorisation du barème kilométrique (%)</label>
+              <input type="number" id="s-reval" name="s:ik.revalorisation" data-type="nombre" data-pct min="0" max="50" step="1">
+            </div>
+            <p>Le barème des revenus 2026 n’est pas encore publié ; le dernier barème connu est utilisé. Une hausse est en discussion au Parlement.</p>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <div class="outil-resultats" id="resultats" aria-live="polite" aria-busy="true">
+      <div class="avertissement" role="note">
+        <p><strong>Estimation pédagogique.</strong> Ce résultat découle uniquement des hypothèses que vous saisissez. Ce n’est pas un conseil fiscal, juridique ou social personnalisé : faites-le valider par votre expert-comptable avant toute décision.</p>
+      </div>
+      <div class="alertes" id="alertes"></div>
+
+      <fieldset class="vues" id="vues">
+        <legend>Point de vue</legend>
+        <label><input type="radio" name="vue" value="consolide" checked> <span>Personne + société</span></label>
+        <label><input type="radio" name="vue" value="personne"> <span>Personne</span></label>
+        <label><input type="radio" name="vue" value="societe"> <span>Société</span></label>
+        <label><input type="radio" name="vue" value="associe"> <span>Associé</span></label>
+      </fieldset>
+      <p class="aide" id="aide-vue"></p>
+
+      <div class="cartes">
+        <article class="carte-resultat" id="carte-A">
+          <p class="lettre">SCÉNARIO A</p>
+          <h3>Vous achetez la voiture</h3>
+          <p class="montant" data-montant>—</p>
+          <p class="repartition" data-repartition></p>
+          <p class="badge cache" data-badge>Moins coûteux selon vos hypothèses</p>
+        </article>
+        <article class="carte-resultat" id="carte-B">
+          <p class="lettre">SCÉNARIO B</p>
+          <h3>La société achète la voiture</h3>
+          <p class="montant" data-montant>—</p>
+          <p class="repartition" data-repartition></p>
+          <p class="badge cache" data-badge>Moins coûteux selon vos hypothèses</p>
+        </article>
+      </div>
+      <p class="ecart" id="ecart"></p>
+
+      <section class="panneau" aria-labelledby="titre-graphique">
+        <h3 id="titre-graphique">Ce qui compose chaque coût</h3>
+        <div class="legende" id="legende"></div>
+        <div class="graphique" id="graphique"></div>
+        <p class="aide">À droite de l’axe : ce qui coûte. À gauche : ce qui rapporte (revente, impôt économisé, indemnités reçues). Le trait noir marque le coût net.</p>
+      </section>
+
+      <section class="panneau" aria-labelledby="titre-sensibilite">
+        <h3 id="titre-sensibilite">Et si vos hypothèses changeaient ?</h3>
+        <div class="curseurs">
+          <div class="champ">
+            <label for="sens-km">Kilomètres professionnels par an : <output id="sens-km-val" for="sens-km"></output></label>
+            <input type="range" id="sens-km" min="0" step="500">
+          </div>
+          <div class="champ">
+            <label for="sens-prix">Prix d’achat : <output id="sens-prix-val" for="sens-prix"></output></label>
+            <input type="range" id="sens-prix" step="500">
+          </div>
+        </div>
+        <p class="sensibilite-valeur" id="sens-ecart"></p>
+        <div class="graphique" id="graphique-sensibilite"></div>
+        <div class="actions"><button type="button" class="btn btn--secondaire" id="sens-reset">Revenir à mes valeurs</button></div>
+      </section>
+
+      <details class="panneau" id="detail">
+        <summary>Détail par poste et par année</summary>
+        <p class="aide">Montants en euros, actualisés si un taux d’actualisation est saisi. Un montant négatif est un gain. Le bouton « ? » affiche la formule et la source de chaque ligne.</p>
+        <div class="table-defile" id="tableau-A"></div>
+        <div class="table-defile" id="tableau-B"></div>
+      </details>
+
+      <details class="panneau" id="multi">
+        <summary>Comparer les trois statuts</summary>
+        <div class="table-defile" id="tableau-statuts"></div>
+      </details>
+
+      <section class="panneau scenarios" aria-labelledby="titre-scenarios">
+        <h3 id="titre-scenarios">Enregistrer et exporter</h3>
+        <div class="actions">
+          <label for="nom-scenario" class="sr-only">Nom du scénario</label>
+          <input type="text" id="nom-scenario" placeholder="Nom du scénario" maxlength="60">
+          <button type="button" class="btn btn--primaire" id="enregistrer">Enregistrer</button>
+        </div>
+        <div class="actions">
+          <label for="liste-scenarios" class="sr-only">Scénarios enregistrés</label>
+          <select id="liste-scenarios"></select>
+          <button type="button" class="btn btn--secondaire" id="charger">Ouvrir</button>
+          <button type="button" class="btn btn--secondaire" id="supprimer">Supprimer</button>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn--secondaire" id="export-csv">Télécharger en CSV</button>
+          <button type="button" class="btn btn--secondaire" id="imprimer">Imprimer ou enregistrer en PDF</button>
+          <button type="button" class="btn btn--secondaire" id="tout-effacer">Effacer tous mes scénarios</button>
+        </div>
+        <p class="statut-message" id="message-scenarios" role="status"></p>
+        <p class="aide">Les scénarios sont conservés uniquement dans ce navigateur. Rien n’est envoyé à un serveur.</p>
+      </section>
+
+      <section class="panneau hypotheses" aria-labelledby="titre-hypotheses">
+        <h3 id="titre-hypotheses">Hypothèses et limites</h3>
+        <ul>
+          <li>Voiture particulière 100 % électrique, achetée neuve et payée comptant ; le calcul est fait année par année puis additionné.</li>
+          <li>Les règles de chaque année viennent du fichier de paramètres de l’année, ou à défaut du dernier connu. L’abattement électrique sur l’avantage en nature s’arrête après <span data-param="aen.abattementFin">—</span>, sauf prolongation.</li>
+          <li>L’impôt sur les sociétés est recalculé avec et sans l’opération sur le bénéfice saisi, supposé identique chaque année.</li>
+          <li>L’impôt sur le revenu est estimé au taux marginal saisi, sans quotient familial ni décote.</li>
+          <li>Les voitures particulières 100 % électriques sont exonérées des taxes annuelles sur les véhicules de tourisme : aucune taxe n’est comptée.</li>
+          <li>Non pris en compte : crédit, location longue durée ou avec option d’achat, véhicules hybrides, thermiques ou utilitaires, requalification des indemnités en cas de contrôle.</li>
+          <li>Les points signalés en orange restent à valider par un expert-comptable.</li>
+        </ul>
+        <p><a href="../methode-voiture-electrique.html">Lire la méthode complète, les formules et les sources</a></p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="../../assets/logo-icone.svg" alt="" width="32" height="32">
+      <div>
+        <strong>ARANED</strong>
+        <p>La maîtrise d'ouvrage du dirigeant</p>
+      </div>
+    </div>
+    <div class="site-footer__contact">
+      <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
+    </div>
+    <p class="site-footer__legal"><a href="../../mentions-legales.html">Mentions légales</a></p>
+    <p class="site-footer__copy">© 2026 ARANED</p>
+  </div>
+</footer>
+<div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
+<script src="../../script.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

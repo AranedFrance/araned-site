@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Méthode de calcul — Voiture électrique : achat personnel ou par la société — ARANED</title>
+<meta name="description" content="Formules, hypothèses, limites et sources du comparateur voiture électrique : indemnités kilométriques, amortissement, avantage en nature, impôt sur les sociétés.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="outils.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="../index.html" class="site-header__logo" aria-label="ARANED — Accueil">
+      <img src="../assets/logo-horizontal.svg" alt="ARANED" height="36">
+    </a>
+    <nav class="site-nav" id="site-nav">
+      <ul class="site-nav__list">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="../approche.html">Approche</a></li>
+        <li><a href="../ecosysteme.html">Écosystème</a></li>
+        <li><a href="../a-propos.html">À propos</a></li>
+        <li><a href="index.html" class="is-active">Outils</a></li>
+        <li><a href="../contact.html" class="btn btn--cta">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="outil-hero">
+    <div class="container">
+      <p class="section__eyebrow"><a href="voiture-electrique/index.html">Retour au comparateur</a></p>
+      <h1>Méthode de calcul du comparateur voiture électrique</h1>
+      <p>Les formules appliquées, les hypothèses retenues, ce que l’outil ne fait pas, et les textes sur lesquels il s’appuie.</p>
+      <p class="outil-meta">Paramètres fiscaux vérifiés le <span id="date-verification">—</span>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <div class="avertissement" role="note">
+        <p><strong>Un outil d’information, pas un conseil.</strong> Le comparateur applique des règles fiscales et sociales publiques aux hypothèses que vous saisissez. Il ne tient pas compte de votre situation d’ensemble et ne remplace pas l’avis d’un expert-comptable, qui reste indispensable avant de décider.</p>
+      </div>
+
+      <h2>Les deux montages comparés</h2>
+      <ul>
+        <li><strong>Scénario A, achat personnel.</strong> Vous achetez la voiture avec vos fonds. La société vous verse des indemnités kilométriques pour vos trajets professionnels, calculées avec le barème fiscal. Ces indemnités sont une charge pour elle et ne sont pas imposables pour vous dans la limite du barème.</li>
+        <li><strong>Scénario B, achat par la société.</strong> La société achète la voiture, l’amortit, paie ses frais et vous la confie. L’usage privé constitue un avantage en nature, soumis à cotisations sociales et à l’impôt sur le revenu.</li>
+      </ul>
+      <p>Le calcul est mené année civile par année civile, de l’année de mise en service jusqu’à la revente, puis additionné. Ce découpage permet d’appliquer les deux tranches d’impôt sur les sociétés, la baisse du taux de l’avantage en nature après cinq ans et la fin programmée de l’abattement électrique.</p>
+
+      <h2>Frais de fonctionnement</h2>
+      <code class="formule">recharge = km par an × consommation (kWh/100 km) ÷ 100 × prix du kWh
+frais = assurance + entretien + recharge + autres frais</code>
+      <p>Dans le scénario B, la société récupère la TVA sur l’électricité : la recharge qu’elle paie est retenue hors taxe. La TVA sur l’achat et l’entretien d’une voiture particulière n’est pas récupérable. Si la société ne paie pas l’électricité des trajets privés, cette part reste à votre charge.</p>
+
+      <h2>Scénario A : indemnités kilométriques</h2>
+      <code class="formule">indemnités = barème électrique (km professionnels, puissance) × (1 + revalorisation)</code>
+      <p>Le barème kilométrique comporte trois tranches de distance et une majoration de 20 % pour les véhicules électriques. Le taux de revalorisation est réglable en attendant la publication du barème applicable aux revenus 2026.</p>
+      <p>Quand la voiture coûte plus que le plafond d’amortissement déductible, une partie des indemnités correspond à un amortissement que la société n’aurait pas pu déduire si elle avait acheté la voiture. L’outil l’estime ainsi :</p>
+      <code class="formule">part non déductible = (prix − revente) ÷ durée × (prix − plafond) ÷ prix × km professionnels ÷ km totaux</code>
+      <p>Cette formule est une estimation : aucune méthode officielle n’a été trouvée. Elle peut être désactivée dans les réglages. Si les trajets professionnels ne sont pas justifiés, aucune indemnité n’est déduite.</p>
+      <code class="formule">économie d’IS = IS(bénéfice) − IS(bénéfice − indemnités déductibles)
+coût pour la personne = prix − aide + frais − revente − indemnités reçues
+coût pour la société = indemnités versées − économie d’IS</code>
+
+      <h2>Scénario B : amortissement et cession</h2>
+      <code class="formule">base amortissable = prix − aide (si l’aide est déduite de la facture), sinon prix
+base déductible = min(plafond, base − batterie) + batterie
+amortissement annuel = base ÷ durée d’amortissement ; part déductible = base déductible ÷ durée</code>
+      <p>Une batterie facturée et comptabilisée à part échappe au plafond. Chaque année, la société déduit l’amortissement déductible, les frais et, le cas échéant, les cotisations sociales sur l’avantage en nature ; l’économie d’impôt est calculée en différentiel sur son bénéfice.</p>
+      <p>À la revente, le résultat de cession est égal au prix de revente moins la valeur nette comptable. Une moins-value est limitée à <code>min(0, résultat + amortissements non déduits)</code>. Pour une plus-value, deux traitements sont proposés : sur la valeur comptable (par défaut), ou diminuée des amortissements non déduits. Le choix entre les deux reste à valider.</p>
+      <p>Si l’aide versée à la société est imposable, l’impôt correspondant est compté la première année.</p>
+
+      <h2>Avantage en nature</h2>
+      <h3>Évaluation forfaitaire</h3>
+      <code class="formule">avantage brut = prix d’achat TTC × 15 % (voiture de 5 ans ou moins) ou 10 % (plus de 5 ans)
+abattement électrique = min(70 % × avantage brut, plafond annuel)</code>
+      <h3>Évaluation selon les dépenses réelles</h3>
+      <code class="formule">avantage brut = (prix × 20 % (5 ans ou moins) ou 10 % + assurance + entretien) × km privés ÷ km totaux
+abattement électrique = min(50 % × avantage brut, plafond annuel)</code>
+      <p>L’abattement électrique concerne les véhicules éco-scorés et s’arrête après le 31 décembre 2027, sauf prolongation. Le gérant majoritaire de SARL est toujours évalué selon les dépenses réelles ; l’abattement ne lui est appliqué que si vous l’activez, car son application à un travailleur non salarié n’est pas confirmée. En mode « la plus favorable », l’outil retient chaque année la méthode qui donne l’avantage le plus faible.</p>
+      <p>L’électricité payée par la société n’est pas comptée dans l’avantage. Cette exclusion, relevée dans une source non officielle, est réglable.</p>
+
+      <h2>Coût social et fiscal de l’avantage</h2>
+      <table class="compare-table">
+        <thead><tr><th scope="col">Statut</th><th scope="col">À la charge de la personne</th><th scope="col">À la charge de la société</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Statut">Président de SAS, gérant minoritaire de SARL, salarié</td><td data-label="Personne">avantage × taux salarial + impôt sur le revenu</td><td data-label="Société">avantage × taux patronal, déductible</td></tr>
+          <tr><td data-label="Statut">Gérant majoritaire de SARL</td><td data-label="Personne">impôt sur le revenu, plus les cotisations s’il les paie lui-même</td><td data-label="Société">avantage × taux TNS si elle paie ces cotisations, déductible</td></tr>
+        </tbody>
+      </table>
+      <code class="formule">impôt sur le revenu = avantage × (1 − 10 % si la déduction forfaitaire s’applique) × taux marginal</code>
+      <p>Les taux de cotisations proposés par défaut sont indicatifs : remplacez-les par ceux de votre paie ou de votre appel de cotisations.</p>
+
+      <h2>Points de vue et actualisation</h2>
+      <ul>
+        <li><strong>Personne + société</strong> : somme des deux coûts ; les indemnités versées et reçues s’annulent.</li>
+        <li><strong>Personne</strong> et <strong>société</strong> : chaque coût séparément.</li>
+        <li><strong>Associé</strong> : coût de la personne + coût de la société × (1 − taux du prélèvement forfaitaire unique). Un euro que dépense la société aurait sinon pu vous être versé en dividende, après ce prélèvement.</li>
+      </ul>
+      <p>Avec un taux d’actualisation, chaque flux de l’année n est divisé par <code>(1 + taux)^(n − 0,5)</code> et la revente par <code>(1 + taux)^durée</code>. Le prix d’achat et les aides ne sont pas actualisés.</p>
+
+      <h2>Points à faire valider par un expert-comptable</h2>
+      <ol>
+        <li>La méthode d’estimation de la part non déductible des indemnités kilométriques.</li>
+        <li>L’application de l’abattement électrique au gérant majoritaire de SARL.</li>
+        <li>L’exclusion de l’électricité payée par la société de l’avantage en nature, et sa durée.</li>
+        <li>Le traitement de la cession quand une partie de l’amortissement n’a pas été déduite.</li>
+        <li>Les taux de cotisations sociales appliqués à l’avantage.</li>
+        <li>Le barème kilométrique applicable aux revenus 2026, dès sa publication.</li>
+      </ol>
+      <p>Le comparateur signale chacun de ces points lorsqu’il influence votre résultat, et vous permet d’en modifier le réglage.</p>
+
+      <h2>Ce que l’outil ne fait pas</h2>
+      <ul>
+        <li>Le financement : crédit, location longue durée ou avec option d’achat, coût de l’emprunt.</li>
+        <li>Les voitures hybrides ou thermiques et les véhicules utilitaires.</li>
+        <li>Les taxes annuelles sur les véhicules de tourisme : les voitures 100 % électriques en sont exonérées.</li>
+        <li>La requalification des indemnités kilométriques en cas de contrôle.</li>
+        <li>Le calcul exact de l’impôt sur le revenu (quotient familial, décote, plafond de la déduction de 10 %).</li>
+        <li>La conservation de vos données : tout est calculé dans votre navigateur ; les scénarios enregistrés restent dans ce navigateur.</li>
+      </ul>
+
+      <h2>Paramètres utilisés et sources</h2>
+      <p>Chaque valeur provient du fichier de paramètres de l’année. Elle est revue à chaque loi de finances, publication de barème ou mesure votée qui la concerne.</p>
+      <div class="table-defile">
+        <table class="tableau" id="table-parametres">
+          <caption>Paramètres <span id="annee-parametres">—</span></caption>
+          <thead><tr><th scope="col">Paramètre</th><th scope="col">Valeur</th><th scope="col">Référence</th><th scope="col">Vérifié le</th></tr></thead>
+          <tbody><tr><td colspan="4">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+      <p>Textes de référence : Code général des impôts (art. 39-4, 82, 83, 200 A, 219, 298), BOFiP (BOI-BIC-AMT-20-40-50-20, BOI-RSA-BASE-20-20, BOI-TVA-DED-30-30-20), arrêté du 10 décembre 2002 relatif à l’évaluation des avantages en nature, barème kilométrique publié par l’administration fiscale, pages « avantages en nature » de l’Urssaf.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <img src="../assets/logo-icone.svg" alt="" width="32" height="32">
+      <div>
+        <strong>ARANED</strong>
+        <p>La maîtrise d'ouvrage du dirigeant</p>
+      </div>
+    </div>
+    <div class="site-footer__contact">
+      <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
+    </div>
+    <p class="site-footer__legal"><a href="../mentions-legales.html">Mentions légales</a></p>
+    <p class="site-footer__copy">© 2026 ARANED</p>
+  </div>
+</footer>
+<script src="../script.js"></script>
+<script type="module">
+  import { chargerParametres, derniereVerification } from './lib/params.js';
+  import { formatDate, formatPourcent, formatEuroCentimes } from './lib/format.js';
+
+  const echapper = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  function valeurLisible(p) {
+    const v = p.valeur;
+    if (typeof v === 'boolean') return v ? 'oui' : 'non';
+    if (typeof v === 'object') return 'voir le barème';
+    if (typeof v === 'number' && p.unite.startsWith('taux')) return formatPourcent(v);
+    if (typeof v === 'number' && p.unite.startsWith('€')) return formatEuroCentimes(v);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return formatDate(v);
+    return `${v} ${p.unite}`.trim();
+  }
+  try {
+    const annees = await (await fetch('config/annees.json')).json();
+    const P = await chargerParametres('config/', annees);
+    const annee = Math.max(...Object.keys(P).map(Number));
+    const fichier = P[annee];
+    document.getElementById('date-verification').textContent = formatDate(derniereVerification(fichier));
+    document.getElementById('annee-parametres').textContent = String(annee);
+    document.querySelector('#table-parametres tbody').innerHTML = Object.values(fichier.parametres).map((p) =>
+      `<tr><td>${echapper(p.libelle)}</td><td>${echapper(valeurLisible(p))}</td><td><a href="${echapper(p.source)}" rel="noopener">${echapper(p.reference || 'Source')}</a></td><td>${formatDate(p.verifieLe)}</td></tr>`).join('');
+  } catch {
+    document.querySelector('#table-parametres tbody').innerHTML = '<tr><td colspan="4">Les paramètres n’ont pas pu être chargés.</td></tr>';
+  }
+</script>
+</body>
+</html>

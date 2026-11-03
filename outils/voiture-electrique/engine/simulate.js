@@ -4,6 +4,7 @@
  * Aucune dépendance à l'interface ; résultat déterministe pour des entrées et paramètres donnés.
  */
 import { valeursPourAnnee } from '../../lib/params.js';
+import { formatEuro } from '../../lib/format.js';
 import { scenarioA, scenarioB } from './scenarios.js';
 import { abattementActif } from './aen.js';
 import { DEFAUTS } from './defauts.js';
@@ -217,6 +218,6 @@ export function valider(entrees, parametres) {
   const finAbattement = Number(String(v['aen.abattementFin']).slice(0, 4));
   if (e.anneeDebut + e.duree - 1 > finAbattement) avertissements.push({ code: 'finAbattement', message: `La détention se prolonge après ${finAbattement} : l’abattement électrique disparaît pour les années suivantes.` });
   if (e.traitementPrimeSociete === 'imposable' && e.primeSociete > 0) avertissements.push({ code: 'primeImposable', message: 'Prime imposable pour la société : ce traitement est à confirmer avec votre expert-comptable.' });
-  if (e.prix > v['amort.plafondVE']) avertissements.push({ code: 'plafond', message: `Prix supérieur à ${v['amort.plafondVE']} € : une part des indemnités est estimée non déductible (scénario A) et une part de l’amortissement n’est pas déductible (scénario B).` });
+  if (e.prix > v['amort.plafondVE']) avertissements.push({ code: 'plafond', message: `Prix supérieur à ${formatEuro(v['amort.plafondVE'])} : une part des indemnités est estimée non déductible (scénario A) et une part de l’amortissement n’est pas déductible (scénario B).` });
   return { erreurs, avertissements };
 }

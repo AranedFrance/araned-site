@@ -40,3 +40,8 @@ it('aucune constante fiscale en dur dans le moteur', () => {
     expect(code, valeur).not.toContain(valeur);
   }
 });
+
+it('annees.json liste exactement les fichiers fiscal-AAAA.json présents', () => {
+  const annees = JSON.parse(readFileSync('outils/config/annees.json', 'utf8'));
+  expect([...annees].sort()).toEqual(Object.keys(P).map(Number).sort());
+});
