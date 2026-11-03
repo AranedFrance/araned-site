@@ -7,8 +7,8 @@
 <meta name="description" content="Comparez le coût d'une voiture électrique achetée à titre personnel avec indemnités kilométriques ou achetée par votre société avec avantage en nature. Estimation pédagogique, calcul dans votre navigateur.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../styles.css">
-<link rel="stylesheet" href="../outils.css?v=3">
-<link rel="modulepreload" href="app.js?v=3">
+<link rel="stylesheet" href="../outils.css?v=4">
+<link rel="modulepreload" href="app.js?v=4">
 </head>
 <body>
 <header class="site-header">
@@ -102,8 +102,9 @@
               <input type="number" id="kmTotal" name="kmTotal" data-type="nombre" min="0" step="500" inputmode="numeric">
             </div>
             <div class="champ">
-              <label for="kmPro">dont trajets professionnels</label>
-              <input type="number" id="kmPro" name="kmPro" data-type="nombre" min="0" step="500" inputmode="numeric" aria-describedby="err-kmPro">
+              <label for="partPro">dont trajets professionnels</label>
+              <select id="partPro" name="partPro" data-type="nombre" data-pct aria-describedby="kmPro-calcule err-kmPro"><option value="0">0 %</option><option value="5">5 %</option><option value="10">10 %</option><option value="15">15 %</option><option value="20">20 %</option><option value="25">25 %</option><option value="30">30 %</option><option value="35">35 %</option><option value="40">40 %</option><option value="45">45 %</option><option value="50">50 %</option><option value="55">55 %</option><option value="60">60 %</option><option value="65">65 %</option><option value="70">70 %</option><option value="75">75 %</option><option value="80">80 %</option><option value="85">85 %</option><option value="90">90 %</option><option value="95">95 %</option><option value="100">100 %</option></select>
+              <span class="aide" id="kmPro-calcule" aria-live="polite"></span>
               <span class="erreur" id="err-kmPro" aria-live="polite"></span>
             </div>
           </div>
@@ -367,6 +368,6 @@
 </footer>
 <div class="infobulle-graphique cache" id="infobulle" role="tooltip"></div>
 <script src="../../script.js"></script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>

@@ -59,6 +59,8 @@ function lireEntrees() {
       if (val !== config[cle]) e.surcharges[cle] = val;
     } else e[el.name] = val;
   }
+  e.kmPro = Math.round((e.kmTotal || 0) * (e.partPro || 0));
+  delete e.partPro;
   e.compat = COMPAT;
   return /** @type {any} */ ({ ...DEFAUTS, ...e });
 }
@@ -71,12 +73,23 @@ function ecrireEntrees(e) {
   const config = { ...valeursPourAnnee(P, e.anneeDebut || DEFAUTS.anneeDebut), ...(e.surcharges || {}) };
   for (const el of champs()) {
     const surcharge = el.name.startsWith('s:');
-    const val = surcharge ? config[el.name.slice(2)] : /** @type {any} */ (e)[el.name];
+    const val = surcharge ? config[el.name.slice(2)]
+      : el.name === 'partPro' ? partProfessionnelle(e)
+      : /** @type {any} */ (e)[el.name];
     if (val === undefined) continue;
     if (el instanceof HTMLInputElement && el.type === 'radio') el.checked = el.value === String(val);
     else if (el instanceof HTMLInputElement && el.type === 'checkbox') el.checked = Boolean(val);
     else el.value = 'pct' in el.dataset ? String(Math.round(val * 1e4) / 100) : String(val);
   }
+}
+
+/**
+ * Part des km professionnels, arrondie au pas de 5 % de la liste.
+ * @param {Partial<import('./engine/simulate.js').Entrees>} e
+ */
+function partProfessionnelle(e) {
+  if (e.kmPro === undefined || !e.kmTotal) return undefined;
+  return Math.min(Math.round(e.kmPro / e.kmTotal * 20) / 20, 1);
 }
 
 /** Affiche les valeurs de paramètres citées dans les textes (data-param). */
@@ -112,6 +125,7 @@ function recalculer() {
   entreesCourantes = e;
   adapterFormulaire(e);
   afficherParametresCites();
+  $('kmPro-calcule').textContent = `soit ${formatNombre(e.kmPro)} km par an`;
   const { erreurs, avertissements } = valider(e, P);
   for (const el of document.querySelectorAll('.erreur')) el.textContent = '';
   for (const el of form.querySelectorAll('[aria-invalid]')) el.removeAttribute('aria-invalid');
@@ -455,7 +469,8 @@ function donneesSaisies() {
       } else if (el instanceof HTMLInputElement && el.type === 'checkbox') {
         lignes.push([texteLibelle(el.closest('label')), el.checked ? 'Oui' : 'Non']);
       } else if (el instanceof HTMLSelectElement) {
-        lignes.push([texteLibelle(form.querySelector(`label[for="${el.id}"]`)), el.selectedOptions[0]?.textContent || '']);
+        const texte = el.selectedOptions[0]?.textContent || '';
+        lignes.push([texteLibelle(form.querySelector(`label[for="${el.id}"]`)), el.id === 'partPro' && entreesCourantes ? `${texte} (${formatNombre(entreesCourantes.kmPro)} km par an)` : texte]);
       } else {
         const n = parseFloat(el.value.replace(',', '.'));
         lignes.push([texteLibelle(form.querySelector(`label[for="${el.id}"]`)), Number.isNaN(n) ? el.value : n.toLocaleString('fr-FR', { useGrouping: !('sansSeparateur' in el.dataset) })]);
