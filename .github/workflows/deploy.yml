@@ -6,8 +6,30 @@ on:
       - master
 
 jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Moteur des outils, paramètres fiscaux, mentions légales complètes.
+      # Si un test échoue, rien n'est publié.
+      - name: Run tests
+        run: npm test
+
   ftp-deploy:
     name: FTP Deploy
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,3 +51,10 @@ jobs:
             **/.github/**
             **/docs/**
             **/*.md
+            **/node_modules/**
+            **/tests/**
+            **/coverage/**
+            package.json
+            package-lock.json
+            vitest.config.js
+            **/*.test.js
