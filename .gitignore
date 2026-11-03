@@ -1,2 +1,4 @@
 .superpowers/
 .gstack/
+node_modules/
+coverage/

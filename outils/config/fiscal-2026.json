@@ -1,0 +1,299 @@
+{
+  "annee": 2026,
+  "description": "Paramètres fiscaux et sociaux applicables en 2026. Procédure de mise à jour : docs/CAHIER_DES_CHARGES.md §13.4.",
+  "parametres": {
+    "ik.bareme": {
+      "libelle": "Barème kilométrique, véhicule électrique (majoration de 20 % incluse)",
+      "valeur": {
+        "seuils": [5000, 20000],
+        "parCV": {
+          "3": [[0.635, 0], [0.379, 1278], [0.444, 0]],
+          "4": [[0.727, 0], [0.408, 1596], [0.488, 0]],
+          "5": [[0.763, 0], [0.428, 1674], [0.512, 0]],
+          "6": [[0.798, 0], [0.449, 1748], [0.536, 0]],
+          "7": [[0.836, 0], [0.473, 1818], [0.564, 0]]
+        }
+      },
+      "unite": "€ = d × coefficient + constante, par tranche de distance",
+      "reference": "Barème DGFiP des frais kilométriques (revenus 2025), BOI-BAREME-000001",
+      "source": "https://www.legifiscal.fr/actualites-fiscales/4477-ir-revalorisation-2026-bareme-indemnites-kilometriques.html",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-03-01",
+      "pointAValider": 6
+    },
+    "ik.revalorisation": {
+      "libelle": "Revalorisation appliquée au barème kilométrique",
+      "valeur": 0,
+      "unite": "taux",
+      "reference": "Amendement au PLF 2027 (plancher de +10 % pour les revenus 2026, en discussion)",
+      "source": "https://selectra.info/finance/actualites/marche/bareme-kilometrique-10-pourcent-frais-reels",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2026-12-01",
+      "pointAValider": 6
+    },
+    "ik.estimerPartNonDeductible": {
+      "libelle": "Estimer la part des indemnités non déductible (véhicule personnel au-delà du plafond)",
+      "valeur": true,
+      "unite": "booléen",
+      "reference": "CGI art. 39-4 ; méthode d'estimation non officielle",
+      "source": "https://bofip.impots.gouv.fr/bofip/2147-PGP.html/identifiant=BOI-BIC-AMT-20-40-50-20",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 1
+    },
+    "amort.plafondVE": {
+      "libelle": "Plafond de déductibilité de l'amortissement d'une voiture particulière électrique",
+      "valeur": 30000,
+      "unite": "€",
+      "reference": "CGI art. 39-4 ; BOI-BIC-AMT-20-40-50-20",
+      "source": "https://bofip.impots.gouv.fr/bofip/2147-PGP.html/identifiant=BOI-BIC-AMT-20-40-50-20",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "is.tauxReduit": {
+      "libelle": "Taux réduit d'impôt sur les sociétés (PME éligibles)",
+      "valeur": 0.15,
+      "unite": "taux",
+      "reference": "CGI art. 219, I-b",
+      "source": "https://hayot-expertise.fr/blog/is-2026-taux-normal-taux-reduit-15-seuils",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "is.seuilReduit": {
+      "libelle": "Plafond de bénéfice imposé au taux réduit",
+      "valeur": 42500,
+      "unite": "€",
+      "reference": "CGI art. 219, I-b",
+      "source": "https://hayot-expertise.fr/blog/is-2026-taux-normal-taux-reduit-15-seuils",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "is.tauxNormal": {
+      "libelle": "Taux normal d'impôt sur les sociétés",
+      "valeur": 0.25,
+      "unite": "taux",
+      "reference": "CGI art. 219, I",
+      "source": "https://hayot-expertise.fr/blog/is-2026-taux-normal-taux-reduit-15-seuils",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.ageBascule": {
+      "libelle": "Âge du véhicule (années) au-delà duquel les taux d'évaluation de l'avantage baissent",
+      "valeur": 5,
+      "unite": "années",
+      "reference": "Arrêté du 10 décembre 2002, art. 3 ; BOSS Avantages en nature",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.forfaitAchatJusque5ans": {
+      "libelle": "Forfait annuel, véhicule acheté de 5 ans ou moins",
+      "valeur": 0.15,
+      "unite": "taux du coût d'achat TTC",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3 (mise à disposition depuis le 1er février 2025)",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.forfaitAchatPlus5ans": {
+      "libelle": "Forfait annuel, véhicule acheté de plus de 5 ans",
+      "valeur": 0.10,
+      "unite": "taux du coût d'achat TTC",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.reelAmortJusque5ans": {
+      "libelle": "Évaluation au réel : amortissement annuel retenu, véhicule de 5 ans ou moins",
+      "valeur": 0.20,
+      "unite": "taux du coût d'achat TTC",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.reelAmortPlus5ans": {
+      "libelle": "Évaluation au réel : amortissement annuel retenu, véhicule de plus de 5 ans",
+      "valeur": 0.10,
+      "unite": "taux du coût d'achat TTC",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementForfaitTaux": {
+      "libelle": "Abattement électrique sur l'avantage évalué au forfait",
+      "valeur": 0.70,
+      "unite": "taux",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3 ; véhicule éco-scoré mis à disposition depuis le 1er février 2025",
+      "source": "https://www.beev.co/?p=181612",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementForfaitPlafond": {
+      "libelle": "Plafond annuel de l'abattement électrique au forfait",
+      "valeur": 4641.60,
+      "unite": "€ par an",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementReelTaux": {
+      "libelle": "Abattement électrique sur l'avantage évalué au réel",
+      "valeur": 0.50,
+      "unite": "taux",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementReelPlafond": {
+      "libelle": "Plafond annuel de l'abattement électrique au réel",
+      "valeur": 2026.30,
+      "unite": "€ par an",
+      "reference": "Arrêté du 10 décembre 2002 modifié, art. 3",
+      "source": "https://advizexperts.fr/simulateur-avantage-nature-vehicule/",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementFin": {
+      "libelle": "Date de fin des abattements électriques",
+      "valeur": "2027-12-31",
+      "unite": "date",
+      "reference": "Arrêté du 10 décembre 2002 modifié (sauf prolongation)",
+      "source": "https://www.beev.co/?p=181612",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "aen.abattementTNS": {
+      "libelle": "Appliquer l'abattement électrique au réel pour un gérant majoritaire (TNS)",
+      "valeur": false,
+      "unite": "booléen",
+      "reference": "Règle Urssaf établie pour les assimilés salariés ; extension au TNS non confirmée",
+      "source": "https://www.swim.legal/blog/voiture-de-fonction-dirigeant",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 2
+    },
+    "aen.electriciteExclue": {
+      "libelle": "Électricité payée par la société exclue de l'avantage en nature",
+      "valeur": true,
+      "unite": "booléen",
+      "reference": "Source commerciale, à confirmer sur urssaf.fr",
+      "source": "https://www.beev.co/?p=181612",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 3
+    },
+    "cession.methode": {
+      "libelle": "Calcul du résultat de cession quand une partie de l'amortissement n'a pas été déduite",
+      "valeur": "origine",
+      "unite": "« origine » : plus-value sur la valeur comptable, moins-value limitée ; « reintegration » : plus-value diminuée des amortissements non déduits",
+      "reference": "BOI-BIC-AMT-20-40-50-20 ; traitement à valider",
+      "source": "https://bofip.impots.gouv.fr/bofip/2147-PGP.html/identifiant=BOI-BIC-AMT-20-40-50-20",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 4
+    },
+    "social.tauxPatronalAEN": {
+      "libelle": "Taux de cotisations patronales sur l'avantage (indicatif)",
+      "valeur": 0.45,
+      "unite": "taux",
+      "reference": "Valeur indicative, à remplacer par le taux de la paie",
+      "source": "https://www.urssaf.fr/accueil/employeur/cotisations/liste-cotisations.html",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 5,
+      "indicatif": true
+    },
+    "social.tauxSalarialAEN": {
+      "libelle": "Taux de cotisations salariales sur l'avantage (indicatif)",
+      "valeur": 0.22,
+      "unite": "taux",
+      "reference": "Valeur indicative, à remplacer par le taux de la paie",
+      "source": "https://www.urssaf.fr/accueil/employeur/cotisations/liste-cotisations.html",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 5,
+      "indicatif": true
+    },
+    "social.tauxTNS": {
+      "libelle": "Taux de cotisations du travailleur non salarié sur l'avantage (indicatif)",
+      "valeur": 0.45,
+      "unite": "taux",
+      "reference": "Valeur indicative, à remplacer par le taux réel du dirigeant",
+      "source": "https://www.urssaf.fr/accueil/independant/comprendre-payer-cotisations.html",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "pointAValider": 5,
+      "indicatif": true
+    },
+    "ir.tmi": {
+      "libelle": "Taux marginal d'imposition sur le revenu (indicatif)",
+      "valeur": 0.30,
+      "unite": "taux",
+      "reference": "CGI art. 197 ; valeur indicative, à adapter au foyer",
+      "source": "https://www.service-public.fr/particuliers/vosdroits/F1419",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "indicatif": true
+    },
+    "ir.abattementFraisPro": {
+      "libelle": "Déduction forfaitaire de 10 % pour frais professionnels",
+      "valeur": 0.10,
+      "unite": "taux",
+      "reference": "CGI art. 83, 3°",
+      "source": "https://www.service-public.fr/particuliers/vosdroits/F1989",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "pfu.taux": {
+      "libelle": "Prélèvement forfaitaire unique sur les dividendes",
+      "valeur": 0.314,
+      "unite": "taux",
+      "reference": "CGI art. 200 A ; LFSS 2026",
+      "source": "https://www.legifiscal.fr/reperes-fiscaux/flat-tax-pfu-champ-application-taux-applicables.html",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "tva.taux": {
+      "libelle": "Taux normal de TVA",
+      "valeur": 0.20,
+      "unite": "taux",
+      "reference": "CGI art. 278",
+      "source": "https://www.service-public.fr/professionnels-entreprises/vosdroits/F23567",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "tva.recuperableElectricite": {
+      "libelle": "Part de TVA récupérable par la société sur l'électricité",
+      "valeur": 1,
+      "unite": "taux",
+      "reference": "CGI art. 298, 4-1° ; BOI-TVA-DED-30-30-20",
+      "source": "https://bofip.impots.gouv.fr/bofip/1279-PGP.html/identifiant=BOI-TVA-DED-30-30-20",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "tva.recuperableVehiculeEtEntretien": {
+      "libelle": "Part de TVA récupérable sur l'achat et l'entretien d'une voiture particulière",
+      "valeur": 0,
+      "unite": "taux",
+      "reference": "CGI annexe II, art. 206, IV-2-6°",
+      "source": "https://bofip.impots.gouv.fr/bofip/1279-PGP.html/identifiant=BOI-TVA-DED-30-30-20",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31"
+    },
+    "calcul.tauxActualisation": {
+      "libelle": "Taux d'actualisation des flux futurs (indicatif)",
+      "valeur": 0,
+      "unite": "taux",
+      "reference": "Choix de l'utilisateur",
+      "source": "https://www.economie.gouv.fr/facileco/actualisation",
+      "verifieLe": "2026-11-03",
+      "prochaineEcheance": "2027-01-31",
+      "indicatif": true
+    }
+  }
+}
