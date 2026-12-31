@@ -1,110 +1,174 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Écosystème — ARANED</title>
-<meta name="description" content="Le réseau de prestataires sélectionnés par ARANED et la règle de non-rétrocession qui garantit son indépendance.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Écosystème — ARANED</title>
+  <meta name="description" content="Un réseau constitué métier par métier et une règle de rémunération transparente pour accompagner le dirigeant.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARANED">
+  <meta property="og:title" content="Écosystème — ARANED">
+  <meta property="og:description" content="Un réseau constitué métier par métier et une règle de rémunération transparente pour accompagner le dirigeant.">
+  <meta property="og:url" content="https://araned.fr/ecosysteme.html">
+  <meta property="og:image" content="https://araned.fr/assets/img/og-araned.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a href="index.html" class="site-header__logo" aria-label="ARANED — Accueil">
-      <img src="assets/logo-horizontal.svg" alt="ARANED" height="36">
-    </a>
-    <nav class="site-nav" id="site-nav">
-      <ul class="site-nav__list">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="approche.html">Approche</a></li>
-        <li><a href="ecosysteme.html" class="is-active">Écosystème</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="outils/index.html">Outils</a></li>
-        <li><a href="contact.html" class="btn btn--cta">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-<main>
-  <section class="section">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-link" aria-label="ARANED — Retour à l'accueil">
+        <img src="/assets/img/araned-logo-horizontal.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li>
+            <details class="nav-dropdown">
+              <summary>Activités</summary>
+              <ul class="nav-dropdown-menu">
+                <li>
+                  <a href="/direction-financiere.html">
+                    <span class="nav-dropdown-title">Direction financière</span>
+                    <span class="nav-dropdown-desc">Piloter l'entreprise</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/cession.html">
+                    <span class="nav-dropdown-title">Cession</span>
+                    <span class="nav-dropdown-desc">Conduire la vente</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/patrimoine.html">
+                    <span class="nav-dropdown-title">Patrimoine</span>
+                    <span class="nav-dropdown-desc">Structurer l'après</span>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          <li><a href="/ecosysteme.html" aria-current="page">Écosystème</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+          <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-light">
+      <div class="container">
+        <p class="eyebrow">Partenaires et experts</p>
+        <h1>Écosystème</h1>
+        <p class="lead">
+          Un réseau constitué métier par métier, et une rémunération connue du client.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          <p class="callout-title">Règle de rémunération</p>
+          <p>
+            Quand ARANED accompagne un dirigeant, elle n'est payée que par lui. Si elle a un lien d'affaires avec un prestataire qu'elle lui présente, elle le lui dit par écrit avant qu'il choisisse.
+          </p>
+        </div>
+
+        <p style="margin-top: 2rem;">
+          Payée au forfait, ARANED peut dire à un dirigeant : ne vendez pas maintenant.
+        </p>
+
+        <h2 style="margin-top: 3rem;">Les huit métiers coordonnés</h2>
+        <p><span class="placeholder-tag">[À COMPLÉTER : reprendre les descriptions exactes des 6 métiers actuels d'araned.fr et ajouter les 2 nouveaux métiers ci-dessous]</span></p>
+
+        <div class="grid-2" style="margin-top: 2rem;">
+          <div class="card">
+            <h3>1. Expert-comptable</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>2. Commissaire aux comptes</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>3. Évaluateur</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>4. Boutique M&amp;A / Banque d'affaires</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>5. Avocat d'affaires / Fiscaliste</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>6. Cabinet patrimonial / Banque privée</h3>
+            <p><span class="placeholder-tag">[À COMPLÉTER : texte actuel araned.fr]</span></p>
+          </div>
+          <div class="card">
+            <h3>7. Notaire</h3>
+            <p>Sécurisation des actes immobiliers, des donations avant cession et de l'organisation familiale autour de la holding.</p>
+          </div>
+          <div class="card">
+            <h3>8. Banque</h3>
+            <p>Financement de l'exploitation, dette d'acquisition et gestion des flux bancaires de l'entreprise ou de la holding.</p>
+          </div>
+        </div>
+
+        <div class="page-next">
+          <a href="/contact.html" class="btn">Prendre contact</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <p class="section__eyebrow">L'écosystème</p>
-      <h1>Un réseau constitué, métier par métier</h1>
-      <div class="card-grid">
-        <div class="card">
-          <h3>Évaluation</h3>
-          <p>Experts de la valorisation de PME, plusieurs centaines d'opérations au compteur</p>
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/img/araned-logo-horizontal-blanc.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+          <p style="color: var(--color-steel-light); margin-top: 1rem; font-size: 0.9375rem;">
+            Organiser l'entreprise, conduire la cession, structurer l'après.
+          </p>
         </div>
-        <div class="card">
-          <h3>Boutiques M&amp;A</h3>
-          <p>Du mid-market régional aux maisons de premier plan, selon la taille de l'opération</p>
-        </div>
-        <div class="card">
-          <h3>Avocats d'affaires</h3>
-          <p>Cabinets nationaux à maillage régional, sur la structuration et la transaction</p>
-        </div>
-        <div class="card">
-          <h3>Audit &amp; expertise comptable</h3>
-          <p>Grands cabinets, sur la diligence vendeur et la structuration</p>
-        </div>
-        <div class="card">
-          <h3>Accompagnement des équipes</h3>
-          <p>Spécialistes de l'autonomisation des organisations</p>
-        </div>
-        <div class="card">
-          <h3>Conseil patrimonial</h3>
-          <p>Cabinets indépendants, sur la phase post-cession</p>
-        </div>
-      </div>
-      <p class="closing-line">Le choix du prestataire n'est pas laissé au hasard : il est instruit, comparé et négocié pour le compte du dirigeant.</p>
-    </div>
-  </section>
 
-  <section class="section section--neutral">
-    <div class="container">
-      <p class="section__eyebrow">La règle</p>
-      <h2>ARANED n'est payée par aucun prestataire qu'elle recommande.</h2>
-      <p class="section__intro">Les rétrocessions proposées par les prestataires ne sont pas encaissées : elles sont répercutées sur les honoraires du client.</p>
-      <div class="card-grid">
-        <div class="card">
-          <h3>La boutique M&amp;A</h3>
-          <p>est payée au closing</p>
+        <div>
+          <p class="footer-heading">Activités &amp; Outils</p>
+          <ul class="footer-links">
+            <li><a href="/direction-financiere.html">Direction financière</a></li>
+            <li><a href="/cession.html">Cession</a></li>
+            <li><a href="/patrimoine.html">Patrimoine</a></li>
+            <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          </ul>
         </div>
-        <div class="card">
-          <h3>L'avocat</h3>
-          <p>au volume d'actes</p>
-        </div>
-        <div class="card">
-          <h3>Le cabinet patrimonial</h3>
-          <p>quand les fonds arrivent</p>
-        </div>
-      </div>
-      <div class="banner">ARANED est le seul acteur qui peut dire à un dirigeant : « ne vendez pas maintenant ».</div>
-    </div>
-  </section>
-</main>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="assets/logo-icone.svg" alt="" width="32" height="32">
-      <div>
-        <strong>ARANED</strong>
-        <p>La maîtrise d'ouvrage du dirigeant</p>
+        <div>
+          <p class="footer-heading">ARANED</p>
+          <ul class="footer-links">
+            <li><a href="/ecosysteme.html">Écosystème</a></li>
+            <li><a href="/a-propos.html">À propos</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a></li>
+            <li><a href="[À COMPLÉTER : URL page LinkedIn ARANED]" target="_blank" rel="noopener noreferrer">Page LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ARANED — Tous droits réservés</span>
+        <a href="/mentions-legales.html">Mentions légales</a>
       </div>
     </div>
-    <div class="site-footer__contact">
-      <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
-    </div>
-    <p class="site-footer__legal"><a href="mentions-legales.html">Mentions légales</a></p>
-    <p class="site-footer__copy">© 2026 ARANED</p>
-  </div>
-</footer>
-<script src="script.js"></script>
+  </footer>
 </body>
 </html>

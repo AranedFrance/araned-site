@@ -1,65 +1,152 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — ARANED</title>
-<meta name="description" content="Prendre contact avec Arnaud Eichholtzer, ARANED — la maîtrise d'ouvrage du dirigeant.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — ARANED</title>
+  <meta name="description" content="Contacter Arnaud Eichholtzer par e-mail ou réserver un premier échange en ligne.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARANED">
+  <meta property="og:title" content="Contact — ARANED">
+  <meta property="og:description" content="Contacter Arnaud Eichholtzer par e-mail ou réserver un premier échange en ligne.">
+  <meta property="og:url" content="https://araned.fr/contact.html">
+  <meta property="og:image" content="https://araned.fr/assets/img/og-araned.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a href="index.html" class="site-header__logo" aria-label="ARANED — Accueil">
-      <img src="assets/logo-horizontal.svg" alt="ARANED" height="36">
-    </a>
-    <nav class="site-nav" id="site-nav">
-      <ul class="site-nav__list">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="approche.html">Approche</a></li>
-        <li><a href="ecosysteme.html">Écosystème</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="outils/index.html">Outils</a></li>
-        <li><a href="contact.html" class="btn btn--cta is-active">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-<main>
-  <section class="section">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-link" aria-label="ARANED — Retour à l'accueil">
+        <img src="/assets/img/araned-logo-horizontal.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li>
+            <details class="nav-dropdown">
+              <summary>Activités</summary>
+              <ul class="nav-dropdown-menu">
+                <li>
+                  <a href="/direction-financiere.html">
+                    <span class="nav-dropdown-title">Direction financière</span>
+                    <span class="nav-dropdown-desc">Piloter l'entreprise</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/cession.html">
+                    <span class="nav-dropdown-title">Cession</span>
+                    <span class="nav-dropdown-desc">Conduire la vente</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/patrimoine.html">
+                    <span class="nav-dropdown-title">Patrimoine</span>
+                    <span class="nav-dropdown-desc">Structurer l'après</span>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          <li><a href="/ecosysteme.html">Écosystème</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+          <li><a href="/contact.html" class="nav-cta" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-light">
+      <div class="container">
+        <p class="eyebrow">Premier échange</p>
+        <h1>Contact</h1>
+        <p class="lead">
+          La première conversation ne coûte rien et clarifie la situation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div class="card">
+            <div>
+              <p class="eyebrow">Coordonnées directes</p>
+              <h2>Arnaud Eichholtzer</h2>
+              <p>Fondateur · ARANED</p>
+              <p style="margin-bottom: 0.5rem;">
+                <strong>E-mail :</strong> <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
+              </p>
+              <p style="margin-bottom: 0;">
+                <strong>Téléphone :</strong> <a href="tel:+33672062101">+33 6 72 06 21 01</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div>
+              <p class="eyebrow">Rendez-vous en ligne</p>
+              <h2>Réserver un créneau</h2>
+              <p>
+                Choisissez directement un créneau de 30 minutes dans l'agenda en ligne (ouverture dans un nouvel onglet).
+              </p>
+            </div>
+            <p style="margin-bottom: 0;">
+              <a href="[À COMPLÉTER : URL page de réservation Google Agenda]" target="_blank" rel="noopener noreferrer" class="btn">
+                Prendre rendez-vous sur Google Agenda
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <h1>Le meilleur moment pour préparer une cession est toujours plus tôt qu'on ne le croit.</h1>
-      <p class="section__intro">La première conversation ne coûte rien et clarifie beaucoup : où en est l'entreprise, ce qui la valorise, ce qui la freine, et à quel horizon l'opération devient réaliste.</p>
-      <div class="contact-block">
-        <strong>Arnaud Eichholtzer</strong>
-        <p>ARANED</p>
-        <a href="mailto:arnaud@araned.fr" class="btn btn--cta contact-block__mail">arnaud@araned.fr</a>
-      </div>
-    </div>
-  </section>
-</main>
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/img/araned-logo-horizontal-blanc.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+          <p style="color: var(--color-steel-light); margin-top: 1rem; font-size: 0.9375rem;">
+            Organiser l'entreprise, conduire la cession, structurer l'après.
+          </p>
+        </div>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="assets/logo-icone.svg" alt="" width="32" height="32">
-      <div>
-        <strong>ARANED</strong>
-        <p>La maîtrise d'ouvrage du dirigeant</p>
+        <div>
+          <p class="footer-heading">Activités &amp; Outils</p>
+          <ul class="footer-links">
+            <li><a href="/direction-financiere.html">Direction financière</a></li>
+            <li><a href="/cession.html">Cession</a></li>
+            <li><a href="/patrimoine.html">Patrimoine</a></li>
+            <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">ARANED</p>
+          <ul class="footer-links">
+            <li><a href="/ecosysteme.html">Écosystème</a></li>
+            <li><a href="/a-propos.html">À propos</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a></li>
+            <li><a href="[À COMPLÉTER : URL page LinkedIn ARANED]" target="_blank" rel="noopener noreferrer">Page LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ARANED — Tous droits réservés</span>
+        <a href="/mentions-legales.html">Mentions légales</a>
       </div>
     </div>
-    <div class="site-footer__contact">
-      <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
-    </div>
-    <p class="site-footer__legal"><a href="mentions-legales.html">Mentions légales</a></p>
-    <p class="site-footer__copy">© 2026 ARANED</p>
-  </div>
-</footer>
-<script src="script.js"></script>
+  </footer>
 </body>
 </html>

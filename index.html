@@ -1,122 +1,213 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARANED — La maîtrise d'ouvrage du dirigeant</title>
-<meta name="description" content="ARANED accompagne les dirigeants de PME dans la préparation, le pilotage et l'après d'une cession d'entreprise.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARANED — La maîtrise d'ouvrage du dirigeant</title>
+  <meta name="description" content="ARANED accompagne l'entrepreneur de la direction financière à la cession de son entreprise, puis dans l'organisation du produit de cession.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARANED">
+  <meta property="og:title" content="ARANED — La maîtrise d'ouvrage du dirigeant">
+  <meta property="og:description" content="ARANED accompagne l'entrepreneur de la direction financière à la cession de son entreprise, puis dans l'organisation du produit de cession.">
+  <meta property="og:url" content="https://araned.fr/">
+  <meta property="og:image" content="https://araned.fr/assets/img/og-araned.png">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container site-header__inner">
-    <a href="index.html" class="site-header__logo" aria-label="ARANED — Accueil">
-      <img src="assets/logo-horizontal.svg" alt="ARANED" height="36">
-    </a>
-    <nav class="site-nav" id="site-nav">
-      <ul class="site-nav__list">
-        <li><a href="index.html" class="is-active">Accueil</a></li>
-        <li><a href="approche.html">Approche</a></li>
-        <li><a href="ecosysteme.html">Écosystème</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="outils/index.html">Outils</a></li>
-        <li><a href="contact.html" class="btn btn--cta">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
 
-<main>
-  <section class="hero">
-    <div class="container">
-      <h1>ARANED</h1>
-      <p class="hero__baseline">La maîtrise d'ouvrage du dirigeant</p>
-      <p class="hero__tags">Préparer la cession · Piloter l'opération · Gérer l'après</p>
-      <a href="contact.html" class="btn btn--cta-light">Prendre contact</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-link" aria-label="ARANED — Retour à l'accueil">
+        <img src="/assets/img/araned-logo-horizontal.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-hidden="true">
+      <label for="nav-toggle" class="nav-toggle-label">Menu</label>
+
+      <nav class="primary-nav" aria-label="Navigation principale">
+        <ul>
+          <li>
+            <details class="nav-dropdown">
+              <summary>Activités</summary>
+              <ul class="nav-dropdown-menu">
+                <li>
+                  <a href="/direction-financiere.html">
+                    <span class="nav-dropdown-title">Direction financière</span>
+                    <span class="nav-dropdown-desc">Piloter l'entreprise</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/cession.html">
+                    <span class="nav-dropdown-title">Cession</span>
+                    <span class="nav-dropdown-desc">Conduire la vente</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/patrimoine.html">
+                    <span class="nav-dropdown-title">Patrimoine</span>
+                    <span class="nav-dropdown-desc">Structurer l'après</span>
+                  </a>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          <li><a href="/ecosysteme.html">Écosystème</a></li>
+          <li><a href="/a-propos.html">À propos</a></li>
+          <li><a href="/contact.html" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </section>
+  </header>
 
-  <section class="section">
-    <div class="container">
-      <p class="section__eyebrow">Le constat</p>
-      <h2>Un dirigeant vend une fois dans sa vie. En face, tout le monde le fait dix fois par an.</h2>
-      <div class="card-grid">
-        <div class="card card--numbered">
-          <div class="badge-number">1</div>
-          <div>
-            <h3>Il ne sait pas ce que vaut sa société</h3>
-            <p>Ni ce qui, dans son entreprise, crée ou détruit cette valeur.</p>
-          </div>
+  <main id="main-content">
+    <section class="hero-marine">
+      <div class="container">
+        <p class="eyebrow">La maîtrise d'ouvrage du dirigeant</p>
+        <h1>Organiser l'entreprise, conduire la cession, structurer l'après.</h1>
+        <p class="lead">
+          ARANED accompagne l'entrepreneur de la mise en place de son pilotage financier jusqu'à la cession de son entreprise, puis dans l'organisation du produit de vente.
+        </p>
+        <p style="margin-top: 2rem; margin-bottom: 0;">
+          <a href="/contact.html" class="btn btn-on-marine">Prendre contact</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Trois moments de la vie de l'entreprise</p>
+        <h2>Vous êtes…</h2>
+
+        <div class="grid-3" style="margin-top: 2rem;">
+          <article class="card">
+            <div>
+              <svg class="card-picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="4" y="6" width="24" height="20" rx="1"/>
+                <line x1="4" y1="12" x2="28" y2="12"/>
+                <line x1="11" y1="22" x2="11" y2="17"/>
+                <line x1="16" y1="22" x2="16" y2="15"/>
+                <line x1="21" y1="22" x2="21" y2="18"/>
+              </svg>
+              <h3>Dirigeant de PME sans directeur financier</h3>
+              <p>Vous voulez piloter avec des tableaux de bord fiables et décider à temps, sans recruter un cadre à temps plein.</p>
+            </div>
+            <a href="/direction-financiere.html" class="card-link">Direction financière →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <svg class="card-picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <polygon points="16,5 6,27 26,27"/>
+                <line x1="11" y1="19" x2="21" y2="19"/>
+              </svg>
+              <h3>Dirigeant qui prépare la vente de sa société</h3>
+              <p>Vous souhaitez préparer l'entreprise en amont et être représenté face aux acheteurs et aux conseils de l'opération.</p>
+            </div>
+            <a href="/cession.html" class="card-link">Cession →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <svg class="card-picto" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="16" cy="16" r="11"/>
+                <line x1="16" y1="5" x2="16" y2="27"/>
+                <line x1="5" y1="16" x2="27" y2="16"/>
+              </svg>
+              <h3>Entrepreneur qui a cédé, avec une holding à organiser</h3>
+              <p>Vous cherchez un interlocuteur unique pour rédiger le cahier des charges, mettre en concurrence et coordonner vos conseils.</p>
+            </div>
+            <a href="/patrimoine.html" class="card-link">Patrimoine →</a>
+          </article>
         </div>
-        <div class="card card--numbered">
-          <div class="badge-number">2</div>
-          <div>
-            <h3>Il ne sait pas si son conseil est bon</h3>
-            <p>Il le choisit sur une marque, une plaquette et un déjeuner.</p>
+      </div>
+    </section>
+
+    <section class="section section-subtle">
+      <div class="container">
+        <p class="eyebrow">La méthode</p>
+        <h2>Une séparation claire des rôles</h2>
+
+        <div class="grid-3" style="margin-top: 2rem;">
+          <div class="card">
+            <h3>Les experts exécutent</h3>
+            <p>Expert-comptable, évaluateur, boutique M&amp;A, avocat, notaire ou cabinet patrimonial réalisent les travaux techniques de leur métier.</p>
           </div>
-        </div>
-        <div class="card card--numbered">
-          <div class="badge-number">3</div>
-          <div>
-            <h3>Il découvre trop tard ce qu'il fallait préparer</h3>
-            <p>Ce qui se joue trois ans avant ne se rattrape pas six mois avant.</p>
+          <div class="card">
+            <h3>ARANED garantit</h3>
+            <p>ARANED définit le besoin, sélectionne les prestataires, négocie leurs conditions, coordonne leurs travaux et contrôle les livrables.</p>
+          </div>
+          <div class="card">
+            <h3>Le dirigeant décide</h3>
+            <p>Vous conservez la maîtrise des choix stratégiques et financiers, sur la base d'options comparées et chiffrées.</p>
           </div>
         </div>
       </div>
-      <div class="banner">La cession est la décision financière la plus importante de sa vie — et la seule qu'il prend sans expérience.</div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section--neutral">
-    <div class="container">
-      <p class="section__eyebrow">La réponse</p>
-      <h2>ARANED est la maîtrise d'ouvrage du dirigeant.</h2>
-      <p class="section__intro">Définir le besoin, sélectionner et négocier les prestataires, coordonner, assurer le suivi. Les experts sont la maîtrise d'œuvre.</p>
-      <div class="card-grid">
-        <div class="card">
-          <h3>Les experts exécutent</h3>
-          <p>Évaluateur, boutique M&amp;A, avocat, cabinet patrimonial</p>
+    <section class="section">
+      <div class="container">
+        <div class="banner-discrete">
+          <div>
+            <strong style="font-family: var(--font-heading); color: var(--color-marine); display: block; margin-bottom: 0.25rem;">
+              IA et outils pour TPE et PME
+            </strong>
+            <p>Déploiement d'agents IA sur des tâches administratives précises dans vos logiciels existants, et accès à nos simulateurs gratuits.</p>
+          </div>
+          <a href="/ia-et-outils.html" class="btn btn-outline">Découvrir IA et outils</a>
         </div>
-        <div class="card">
-          <h3>ARANED garantit</h3>
-          <p>Que ce soient les bons, et qu'ils travaillent ensemble</p>
-        </div>
-        <div class="card">
-          <h3>Le dirigeant décide</h3>
-          <p>En connaissance de cause, à chaque étape</p>
+
+        <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--color-steel);">
+          <p class="eyebrow">Fondateur</p>
+          <p style="font-size: 1.125rem; margin-bottom: 0.75rem;">
+            <strong>Arnaud Eichholtzer</strong> — 15 ans de conseil et 8 ans de direction opérationnelle et financière au service des dirigeants de PME.
+          </p>
+          <a href="/a-propos.html" class="card-link" style="margin-top: 0;">Parcours et expérience →</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="cta-band">
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
-      <h2>Le meilleur moment pour préparer une cession est toujours plus tôt qu'on ne le croit.</h2>
-      <a href="contact.html" class="btn btn--cta-light">Discuter de votre situation</a>
-    </div>
-  </section>
-</main>
+      <div class="footer-grid">
+        <div>
+          <img src="/assets/img/araned-logo-horizontal-blanc.svg" alt="ARANED — La maîtrise d'ouvrage du dirigeant" width="200" height="43">
+          <p style="color: var(--color-steel-light); margin-top: 1rem; font-size: 0.9375rem;">
+            Organiser l'entreprise, conduire la cession, structurer l'après.
+          </p>
+        </div>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="assets/logo-icone.svg" alt="" width="32" height="32">
-      <div>
-        <strong>ARANED</strong>
-        <p>La maîtrise d'ouvrage du dirigeant</p>
+        <div>
+          <p class="footer-heading">Activités &amp; Outils</p>
+          <ul class="footer-links">
+            <li><a href="/direction-financiere.html">Direction financière</a></li>
+            <li><a href="/cession.html">Cession</a></li>
+            <li><a href="/patrimoine.html">Patrimoine</a></li>
+            <li><a href="/ia-et-outils.html">IA et outils</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">ARANED</p>
+          <ul class="footer-links">
+            <li><a href="/ecosysteme.html">Écosystème</a></li>
+            <li><a href="/a-propos.html">À propos</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a></li>
+            <li><a href="[À COMPLÉTER : URL page LinkedIn ARANED]" target="_blank" rel="noopener noreferrer">Page LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ARANED — Tous droits réservés</span>
+        <a href="/mentions-legales.html">Mentions légales</a>
       </div>
     </div>
-    <div class="site-footer__contact">
-      <a href="mailto:arnaud@araned.fr">arnaud@araned.fr</a>
-    </div>
-    <p class="site-footer__legal"><a href="mentions-legales.html">Mentions légales</a></p>
-    <p class="site-footer__copy">© 2026 ARANED</p>
-  </div>
-</footer>
-<script src="script.js"></script>
+  </footer>
 </body>
 </html>
